@@ -79,14 +79,17 @@
     }
 
     .auth-btn {
-      background: #ff2a3c;
-      border: 1px solid #ff2a3c;
-      color: #fff;
+      background: #ffffff;
+      border: 1px solid #ffffff;
+      color: #09090b;
       font-size: 11px;
       font-weight: 800;
       padding: 6px 10px;
       border-radius: 6px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
     }
 
@@ -102,12 +105,12 @@
       color: #ffaa00;
     }
 
-    /* Login / Signup Modal */
+    /* Google Login Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       z-index: 120;
       align-items: center;
       justify-content: center;
@@ -120,81 +123,64 @@
 
     .modal-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 370px;
       background: #16161e;
       border: 1px solid #323242;
-      border-radius: 14px;
-      padding: 20px 18px;
+      border-radius: 16px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      text-align: center;
     }
 
-    .modal-title {
-      font-size: 17px;
-      font-weight: 900;
-      color: #fff;
+    .modal-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
+    .modal-badge {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff2a3c;
+      letter-spacing: 0.06em;
+    }
+
+    .modal-heading {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.3;
+    }
+
     .modal-desc {
-      font-size: 12px;
+      font-size: 13px;
       color: #a1a1aa;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .auth-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #0d0d12;
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid #262632;
-    }
-
-    .auth-mode-tab {
-      padding: 8px;
+    .btn-google-oauth {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
       border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: #9898a6;
-      font-size: 12px;
+      background: #ffffff;
+      color: #111115;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .auth-mode-tab.active {
-      background: #242430;
-      color: #fff;
-    }
-
-    .field-group {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease;
     }
 
-    .field-group label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #9898a6;
-    }
-
-    .field-group input {
-      background: #0d0d12;
-      border: 1px solid #2e2e3c;
-      color: #fff;
-      padding: 11px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    .field-group input:focus {
-      outline: none;
-      border-color: #ff2a3c;
+    .btn-google-oauth:active {
+      transform: scale(0.98);
     }
 
     .auth-error {
@@ -203,22 +189,10 @@
       color: #ff6b78;
       background: rgba(255, 42, 60, 0.12);
       border: 1px solid rgba(255, 42, 60, 0.35);
-      padding: 8px 10px;
-      border-radius: 7px;
-      line-height: 1.4;
-    }
-
-    .btn-auth-submit {
-      width: 100%;
-      padding: 13px;
-      border-radius: 9px;
-      border: none;
-      background: #ff2a3c;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 2px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      line-height: 1.45;
+      text-align: left;
     }
 
     /* Date & Weight */
@@ -1048,46 +1022,50 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Header: Clean Nike Run Club Style Login -->
+    <!-- Header: Google One-Click Login -->
     <div class="header">
       <div class="logo"><span>FIGHT</span> LOG</div>
       <div class="header-actions">
-        <button type="button" class="auth-btn" id="authHeaderBtn" onclick="onHeaderAuthClick()">로그인</button>
+        <button type="button" class="auth-btn" id="authHeaderBtn" onclick="onHeaderAuthClick()">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Google 로그인</span>
+        </button>
         <button type="button" class="mini-btn" id="logoutHeaderBtn" style="display:none;" onclick="logoutUser()">로그아웃</button>
         <button type="button" class="mini-btn" onclick="loadSample()">샘플</button>
         <button type="button" class="mini-btn" onclick="clearToday()">비우기</button>
       </div>
     </div>
 
-    <!-- Account Login / Sign Up Modal -->
+    <!-- Google OAuth Login Modal -->
     <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
       <div class="modal-card">
-        <div class="modal-title">
-          <span>🥊 FIGHT LOG 계정 연동</span>
+        <div class="modal-top-bar">
+          <span class="modal-badge">FIGHT CAMP SYNC</span>
           <button type="button" class="mini-btn" onclick="closeAuthModal()">✕</button>
         </div>
+
+        <div class="modal-heading">구글 계정 한 번으로<br>모든 훈련 기록을 보관하세요</div>
+
         <div class="modal-desc">
-          로그인하면 운동 기록이 클라우드에 자동 저장됩니다. 캐시를 지우거나 기기를 바꿔도 같은 계정으로 로그인하면 기록이 그대로 유지됩니다.
-        </div>
-
-        <div class="auth-mode-tabs">
-          <button type="button" class="auth-mode-tab active" id="tabLoginMode" onclick="setAuthMode('login')">로그인</button>
-          <button type="button" class="auth-mode-tab" id="tabSignupMode" onclick="setAuthMode('signup')">새 계정 만들기</button>
-        </div>
-
-        <div class="field-group">
-          <label>이메일</label>
-          <input type="email" id="authEmail" placeholder="fighter@example.com" autocomplete="email" />
-        </div>
-
-        <div class="field-group">
-          <label>비밀번호 (6자 이상)</label>
-          <input type="password" id="authPassword" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" />
+          별도 비밀번호 없이 Google 계정으로 바로 로그인됩니다. 브라우저 캐시를 지우거나 기기를 바꿔도 모든 라운드·체중·회복 기록이 자동으로 동기화됩니다.
         </div>
 
         <div class="auth-error" id="authErrorBox"></div>
 
-        <button type="button" class="btn-auth-submit" id="authSubmitBtn" onclick="submitAuth()">로그인하고 기록 불러오기</button>
+        <button type="button" class="btn-google-oauth" id="googleLoginSubmitBtn" onclick="startGoogleOAuth()">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Google로 계속하기</span>
+        </button>
       </div>
     </div>
 
@@ -1356,8 +1334,8 @@
       } catch (e) {}
     }
 
-    var STORE_KEY = 'fight_log_data_v7';
-    var SESSION_KEY = 'fight_log_session_v7';
+    var STORE_KEY = 'fight_log_data_v8';
+    var SESSION_KEY = 'fight_log_google_session_v8';
     var hasLocalSavedData = false;
 
     var state = {
@@ -1413,7 +1391,6 @@
     var photoDim = 0.30;
     var activeRecommendedLines = [];
     var cloudPushTimer = null;
-    var authMode = 'login';
 
     function saveLocalOnly() {
       safeSet(STORE_KEY, JSON.stringify(state));
@@ -1439,12 +1416,29 @@
       clearTimeout(window._tTimer);
       window._tTimer = setTimeout(function () {
         el.style.display = 'none';
-      }, 2500);
+      }, 2600);
     }
 
     // =========================================================
-    // 1-A. ACCOUNT AUTHENTICATION & AUTOMATIC CLOUD SYNC
+    // 1-A. GOOGLE OAUTH LOGIN & AUTOMATIC CLOUD SYNC
     // =========================================================
+    var GOOGLE_ICON_SVG =
+      '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>' +
+      '<path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>' +
+      '<path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>' +
+      '<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>' +
+      '</svg>';
+
+    function getUserDisplayName(user) {
+      if (!user) return '계정';
+      var meta = user.user_metadata || {};
+      if (meta.full_name) return meta.full_name;
+      if (meta.name) return meta.name;
+      if (user.email) return user.email.split('@')[0];
+      return '계정';
+    }
+
     function updateAuthHeaderUI(syncState) {
       var authBtn = document.getElementById('authHeaderBtn');
       var logoutBtn = document.getElementById('logoutHeaderBtn');
@@ -1452,46 +1446,36 @@
       authBtn.classList.remove('logged-in', 'syncing');
 
       if (authSession && authSession.user) {
-        var shortName = (authSession.user.email || '계정').split('@')[0];
+        var displayName = getUserDisplayName(authSession.user);
         if (syncState === 'syncing') {
           authBtn.classList.add('syncing');
-          authBtn.textContent = '⏳ ' + shortName;
+          authBtn.textContent = '⏳ ' + displayName;
         } else {
           authBtn.classList.add('logged-in');
-          authBtn.textContent = '● ' + shortName;
+          authBtn.textContent = '● ' + displayName;
         }
         logoutBtn.style.display = 'inline-block';
       } else {
-        authBtn.textContent = '로그인';
+        authBtn.innerHTML = GOOGLE_ICON_SVG + '<span>Google 로그인</span>';
         logoutBtn.style.display = 'none';
       }
     }
 
     function onHeaderAuthClick() {
       if (authSession && authSession.user) {
-        pullAccountData(false, true);
+        pullAccountData(false, true, false);
       } else {
-        openAuthModal('login');
+        openAuthModal();
       }
     }
 
-    function openAuthModal(mode) {
-      setAuthMode(mode || 'login');
+    function openAuthModal() {
       document.getElementById('authErrorBox').style.display = 'none';
       document.getElementById('authModal').classList.add('open');
     }
 
     function closeAuthModal() {
       document.getElementById('authModal').classList.remove('open');
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById('tabLoginMode').classList.toggle('active', mode === 'login');
-      document.getElementById('tabSignupMode').classList.toggle('active', mode === 'signup');
-      document.getElementById('authSubmitBtn').textContent =
-        mode === 'login' ? '로그인하고 기록 불러오기' : '계정 생성 및 자동 저장 시작';
-      document.getElementById('authErrorBox').style.display = 'none';
     }
 
     function showAuthError(msg) {
@@ -1503,86 +1487,114 @@
     function saveSession(data) {
       authSession = {
         access_token: data.access_token,
-        refresh_token: data.refresh_token,
+        refresh_token: data.refresh_token || '',
         user: data.user
       };
       safeSet(SESSION_KEY, JSON.stringify(authSession));
       updateAuthHeaderUI('synced');
     }
 
+    function startGoogleOAuth() {
+      if (!isBackendConfigured()) {
+        showAuthError('HTML 코드 상단의 SUPABASE_URL과 SUPABASE_ANON_KEY를 먼저 입력한 뒤 배포해 주세요.');
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        showAuthError('로컬 파일(file://) 상태에서는 Google 로그인이 차단됩니다. GitHub Pages 또는 웹 주소(https://)로 접속해 주세요.');
+        return;
+      }
+
+      var btn = document.getElementById('googleLoginSubmitBtn');
+      btn.disabled = true;
+      btn.style.opacity = '0.75';
+
+      var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+      var redirectTo = window.location.origin + window.location.pathname;
+      var authorizeUrl =
+        baseUrl +
+        '/auth/v1/authorize?provider=google&redirect_to=' +
+        encodeURIComponent(redirectTo);
+
+      window.location.href = authorizeUrl;
+    }
+
+    function handleOAuthRedirectCallback() {
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      if (search.indexOf('error=') !== -1 || hash.indexOf('error=') !== -1) {
+        var rawErr = hash.indexOf('error=') !== -1 ? hash.substring(1) : search.substring(1);
+        var errParams = new URLSearchParams(rawErr);
+        var errDesc = errParams.get('error_description') || errParams.get('error') || 'Google 로그인에 실패했습니다.';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+        toast('⚠️ ' + errDesc);
+        return false;
+      }
+
+      if (!hash || hash.indexOf('access_token=') === -1) {
+        return false;
+      }
+
+      var params = new URLSearchParams(hash.substring(1));
+      var accessToken = params.get('access_token');
+      var refreshToken = params.get('refresh_token') || '';
+
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      if (!accessToken || !isBackendConfigured()) {
+        return false;
+      }
+
+      updateAuthHeaderUI('syncing');
+      var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+
+      fetch(baseUrl + '/auth/v1/user', {
+        method: 'GET',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + accessToken
+        }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('user fetch failed');
+          return res.json();
+        })
+        .then(function (user) {
+          saveSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+            user: user
+          });
+          pullAccountData(false, true, false);
+        })
+        .catch(function () {
+          updateAuthHeaderUI();
+          toast('Google 계정 정보를 불러오는 중 오류가 발생했습니다.');
+        });
+
+      return true;
+    }
+
     function logoutUser() {
+      if (authSession && authSession.access_token && isBackendConfigured()) {
+        var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+        fetch(baseUrl + '/auth/v1/logout', {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': 'Bearer ' + authSession.access_token
+          }
+        }).catch(function () {});
+      }
       authSession = null;
       safeRemove(SESSION_KEY);
       updateAuthHeaderUI();
       toast('로그아웃되었습니다');
-    }
-
-    function submitAuth() {
-      if (!isBackendConfigured()) {
-        showAuthError('HTML 파일 상단의 SUPABASE_URL과 SUPABASE_ANON_KEY를 먼저 입력한 뒤 배포해 주세요.');
-        return;
-      }
-
-      var email = (document.getElementById('authEmail').value || '').trim();
-      var password = document.getElementById('authPassword').value || '';
-
-      if (!email || email.indexOf('@') === -1) {
-        showAuthError('올바른 이메일 주소를 입력해 주세요.');
-        return;
-      }
-      if (password.length < 6) {
-        showAuthError('비밀번호는 6자 이상 입력해 주세요.');
-        return;
-      }
-
-      var btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = '처리 중...';
-      document.getElementById('authErrorBox').style.display = 'none';
-
-      var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
-      var endpoint =
-        authMode === 'signup'
-          ? baseUrl + '/auth/v1/signup'
-          : baseUrl + '/auth/v1/token?grant_type=password';
-
-      fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ email: email, password: password })
-      })
-        .then(function (res) {
-          return res.json().then(function (body) {
-            return { ok: res.ok, body: body };
-          });
-        })
-        .then(function (result) {
-          btn.disabled = false;
-          setAuthMode(authMode);
-
-          if (!result.ok) {
-            var errMsg = result.body.error_description || result.body.msg || '이메일 또는 비밀번호를 확인해 주세요.';
-            showAuthError(errMsg);
-            return;
-          }
-
-          if (!result.body.access_token) {
-            showAuthError('가입 확인 메일이 발송되었습니다. 이메일 인증 후 로그인하거나 Supabase Auth 설정에서 Confirm email을 끄세요.');
-            return;
-          }
-
-          saveSession(result.body);
-          closeAuthModal();
-          pullAccountData(false, true);
-        })
-        .catch(function () {
-          btn.disabled = false;
-          setAuthMode(authMode);
-          showAuthError('네트워크 연결을 확인해 주세요.');
-        });
     }
 
     function refreshAuthToken() {
@@ -1653,7 +1665,7 @@
           }
           if (!res.ok) throw new Error('save error');
           updateAuthHeaderUI('synced');
-          if (!silent) toast('☁️ 내 계정에 자동 저장 완료');
+          if (!silent) toast('☁️ 내 Google 계정에 자동 저장 완료');
         })
         .catch(function () {
           updateAuthHeaderUI('synced');
@@ -1692,7 +1704,7 @@
           if (!Array.isArray(rows) || rows.length === 0 || !rows[0].payload) {
             updateAuthHeaderUI('synced');
             pushAccountData(true, false);
-            if (!silent) toast('환영합니다! 현재 기록이 내 계정에 저장되었습니다.');
+            if (!silent) toast('환영합니다! 현재 기록이 Google 계정에 저장되었습니다.');
             return;
           }
 
@@ -1706,7 +1718,7 @@
             saveLocalOnly();
             renderAll();
             var dayCount = Object.keys(state.days || {}).length;
-            toast('🟢 로그인 완료! ' + dayCount + '일치 기록을 불러왔습니다.');
+            toast('🟢 Google 로그인 완료! ' + dayCount + '일치 기록을 불러왔습니다.');
           } else if (!silent) {
             toast('🟢 최신 기록과 동기화되었습니다.');
           }
@@ -2894,7 +2906,8 @@
     // Boot Sequence
     updateAuthHeaderUI();
     renderAll();
-    if (authSession && authSession.access_token && isBackendConfigured()) {
+    var handledOAuth = handleOAuthRedirectCallback();
+    if (!handledOAuth && authSession && authSession.access_token && isBackendConfigured()) {
       pullAccountData(true, !hasLocalSavedData, false);
     }
   </script>
