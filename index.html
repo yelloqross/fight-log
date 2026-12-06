@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FIGHT LOG</title>
+  <title>FIGHT LOG · 파이트 캠프 &amp; 라운드 트래커</title>
   <style>
+    :root {
+      --bg-canvas: #09090b;
+      --bg-surface: #121216;
+      --bg-elevated: #1a1a21;
+      --bg-interactive: #23232c;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f4f4f6;
+      --text-secondary: #8e8e9a;
+      --text-muted: #5c5c68;
+      --accent: #ff2a3c;
+      --accent-soft: rgba(255, 42, 60, 0.14);
+      --cyan: #00e5ff;
+      --lime: #ccff00;
+      --amber: #ffaa00;
+      --radius-card: 16px;
+      --radius-inner: 11px;
+      --radius-pill: 999px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,292 +33,349 @@
     }
 
     body {
-      background: #09090b;
-      color: #f4f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.45;
+      padding: 16px 14px 48px;
+      min-height: 100vh;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    /* =========================================================
+       [화면 A] 첫 화면: Google 계정 로그인 게이트
+       ========================================================= */
+    .login-gate {
+      max-width: 440px;
+      min-height: calc(100vh - 64px);
+      margin: 0 auto;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 6px 16px;
+      gap: 28px;
+    }
+
+    .gate-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand-mark {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-mark span {
+      color: var(--accent);
+    }
+
+    .gate-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-top: 8px;
+    }
+
+    .gate-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .gate-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .gate-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .gate-feature-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      font-size: 15px;
+      flex-shrink: 0;
     }
 
-    .wrap {
+    .gate-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-error {
+      display: none;
+      background: rgba(255, 42, 60, 0.14);
+      border: 1px solid rgba(255, 42, 60, 0.35);
+      color: #ff8590;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 11px 13px;
+      border-radius: var(--radius-inner);
+    }
+
+    .btn-google-oauth {
       width: 100%;
-      max-width: 460px;
-      background: #111115;
-      min-height: 100vh;
-      padding-bottom: 40px;
-      border-left: 1px solid #24242c;
-      border-right: 1px solid #24242c;
+      padding: 15px 16px;
+      background: #ffffff;
+      color: #09090b;
+      border: none;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    /* Header */
+    .btn-google-oauth:active {
+      transform: scale(0.99);
+    }
+
+    .gate-guest-btn {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       [화면 B] 메인 앱 레이아웃 및 상단 헤더
+       ========================================================= */
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
-      background: #16161c;
-      border-bottom: 1px solid #24242c;
-      gap: 6px;
-    }
-
-    .logo {
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 0.03em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      background: #ff2a3c;
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 5px;
-      border-radius: 4px;
+      position: relative;
+      padding: 2px 2px 4px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
     }
 
-    .mini-btn {
-      background: #22222b;
-      border: 1px solid #32323e;
-      color: #d4d4dc;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .auth-btn {
-      background: #ffffff;
-      border: 1px solid #ffffff;
-      color: #09090b;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
+    .auth-pill-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .auth-btn.logged-in {
-      background: rgba(204, 255, 0, 0.14);
-      border-color: rgba(204, 255, 0, 0.5);
-      color: #ccff00;
-    }
-
-    .auth-btn.syncing {
-      background: rgba(255, 170, 0, 0.15);
-      border-color: #ffaa00;
-      color: #ffaa00;
-    }
-
-    /* Google Login Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.84);
-      z-index: 120;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 370px;
-      background: #16161e;
-      border: 1px solid #323242;
-      border-radius: 16px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
-    }
-
-    .modal-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-badge {
-      font-family: monospace;
-      font-size: 11px;
-      font-weight: 800;
-      color: #ff2a3c;
-      letter-spacing: 0.06em;
-    }
-
-    .modal-heading {
-      font-size: 20px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.3;
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: #a1a1aa;
-      line-height: 1.5;
-    }
-
-    .btn-google-oauth {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: none;
-      background: #ffffff;
-      color: #111115;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      transition: transform 0.12s ease;
-    }
-
-    .btn-google-oauth:active {
-      transform: scale(0.98);
-    }
-
-    .auth-error {
-      display: none;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
       font-size: 12px;
-      color: #ff6b78;
-      background: rgba(255, 42, 60, 0.12);
-      border: 1px solid rgba(255, 42, 60, 0.35);
-      padding: 9px 11px;
-      border-radius: 8px;
-      line-height: 1.45;
-      text-align: left;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
     }
 
-    /* Date & Weight */
-    .top-panel {
-      padding: 12px 16px;
-      background: #14141a;
-      border-bottom: 1px solid #24242c;
+    .auth-pill-btn.logged-in {
+      border-color: rgba(204, 255, 0, 0.35);
+      color: var(--lime);
+      background: rgba(204, 255, 0, 0.08);
+    }
+
+    .auth-pill-btn.syncing {
+      border-color: rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .icon-more-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 800;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .more-dropdown {
+      display: none;
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 196px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 90;
       flex-direction: column;
-      gap: 10px;
+      gap: 2px;
+    }
+
+    .more-dropdown.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-interactive);
+    }
+
+    .dropdown-item.danger {
+      color: #ff6b78;
+    }
+
+    /* 날짜 네비게이션 바 */
+    .top-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
     }
 
     .row-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .date-box {
+    .date-stepper {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .arrow-btn {
-      width: 34px;
-      height: 34px;
-      background: #202028;
-      border: 1px solid #30303c;
-      color: #fff;
-      border-radius: 6px;
-      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      font-size: 11px;
       cursor: pointer;
     }
 
     input[type="date"] {
-      background: #202028;
-      border: 1px solid #30303c;
-      color: #fff;
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 13px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 6px;
       color-scheme: dark;
     }
 
-    .weight-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0d0d11;
-      border: 1px solid #24242c;
-      padding: 8px 10px;
-      border-radius: 8px;
+    .ghost-pill-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
       font-size: 12px;
-      color: #a1a1aa;
-    }
-
-    .weight-row input {
-      width: 56px;
-      background: #1e1e26;
-      border: 1px solid #32323e;
-      color: #fff;
-      padding: 4px 6px;
-      border-radius: 4px;
-      text-align: right;
-      font-weight: bold;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: rgba(255, 42, 60, 0.16);
-      color: #ff4d5d;
-    }
-
-    /* 3-Column Navigation Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 12px 16px 0;
-    }
-
-    .tab {
-      padding: 10px 4px;
-      background: #1a1a22;
-      border: 1px solid #2a2a35;
-      color: #9898a6;
-      font-weight: 800;
-      font-size: 12px;
-      border-radius: 8px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
 
-    .tab.active {
-      background: #f4f4f6;
-      color: #09090b;
-      border-color: #f4f4f6;
+    /* 모던 세그먼트 컨트롤 탭바 */
+    .tabs-wrapper {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(18, 18, 22, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-tab {
+      padding: 9px 4px;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-tab.active {
+      background: var(--bg-interactive);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .panel {
       display: none;
-      padding: 14px 16px;
       flex-direction: column;
       gap: 12px;
     }
@@ -307,44 +384,50 @@
       display: flex;
     }
 
-    /* Card Box */
+    /* 공통 카드 컨테이너 */
     .card-box {
-      background: #16161d;
-      border: 1px solid #262630;
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .label-small {
       font-size: 11px;
-      font-weight: 700;
-      color: #9898a6;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .input-group {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .text-input {
       flex: 1;
-      background: #0d0d11;
-      border: 1px solid #2e2e3a;
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 8px;
+      min-width: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      padding: 11px 13px;
+      border-radius: var(--radius-inner);
       font-size: 14px;
     }
 
+    .text-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
     .primary-btn {
-      background: #ff2a3c;
+      background: var(--accent);
       color: #fff;
       border: none;
-      padding: 0 16px;
-      border-radius: 8px;
+      padding: 0 18px;
+      border-radius: var(--radius-inner);
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
@@ -357,22 +440,22 @@
     }
 
     .chip {
-      background: #202029;
-      border: 1px solid #30303d;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
       color: #d4d4dc;
       font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 99px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
 
-    /* Custom Form */
     .custom-box {
       display: none;
       flex-direction: column;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #2c2c38;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
     }
 
     .custom-box.open {
@@ -382,20 +465,20 @@
     .custom-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
     }
 
     .custom-box select,
     .custom-box input {
-      background: #0d0d11;
-      border: 1px solid #2e2e3a;
-      color: #fff;
-      padding: 8px 10px;
-      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      padding: 10px 11px;
+      border-radius: var(--radius-inner);
       font-size: 13px;
     }
 
-    /* KPI */
+    /* 상단 3개 요약 지표(KPI) */
     .kpis {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -403,115 +486,157 @@
     }
 
     .kpi {
-      background: #16161d;
-      border: 1px solid #262630;
-      border-radius: 8px;
-      padding: 10px 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 3px;
     }
 
     .kpi strong {
       display: block;
-      font-size: 18px;
-      color: #fff;
-      line-height: 1.3;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
     }
 
     .kpi > span {
-      font-size: 10px;
-      color: #9898a6;
-      margin-top: 2px;
-    }
-
-    .kpi-editable {
-      border-color: #363646;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .kpi-input-wrap {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: center;
       gap: 3px;
     }
 
     .kpi-input-wrap input {
-      width: 54px;
-      background: #0d0d11;
-      border: 1px solid #3a3a4a;
-      color: #fff;
-      font-size: 16px;
+      width: 48px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: #ffffff;
+      font-size: 17px;
       font-weight: 800;
       text-align: center;
-      padding: 1px 4px;
-      border-radius: 5px;
-    }
-
-    .kpi-input-wrap input:focus {
-      outline: none;
-      border-color: #ff2a3c;
+      padding: 2px 4px;
+      border-radius: 7px;
     }
 
     .kpi-input-wrap span {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      color: #ff2a3c;
+      color: var(--accent);
     }
 
-    /* Recovery & AI Coach Recommendation Box */
+    /* 원형 SVG 회복도 게이지 & Session-RPE 코치 카드 */
     .coach-card {
-      background: linear-gradient(145deg, #171720 0%, #121218 100%);
-      border: 1px solid #2e2e3d;
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .coach-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 86px;
+      height: 86px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.07);
+      stroke-width: 7.5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--lime);
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      stroke-dasharray: 219.91;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+    }
+
+    .ring-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-center-text strong {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .ring-center-text span {
+      font-size: 10px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--lime);
+    }
+
+    .coach-metrics {
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .coach-top {
+    .coach-header-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
-    .coach-tag {
-      font-family: monospace;
+    .coach-kicker {
       font-size: 11px;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: #9898a6;
+      color: var(--text-secondary);
     }
 
-    .readiness-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #0d0d11;
-      border: 1px solid #2a2a36;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .readiness-score {
-      font-family: monospace;
-      font-size: 14px;
-    }
-
-    .fatigue-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #0d0d11;
-      border: 1px solid #22222c;
-      border-radius: 7px;
-      padding: 7px 9px;
+    .today-au-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
     .f-bar-item {
@@ -523,238 +648,300 @@
     .f-bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 10px;
-      color: #9898a6;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .f-bar-head span:last-child {
+      color: var(--text-primary);
       font-weight: 700;
     }
 
     .f-track {
       height: 5px;
-      background: #1e1e28;
-      border-radius: 99px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-pill);
       overflow: hidden;
     }
 
     .f-fill {
       height: 100%;
-      border-radius: 99px;
-      transition: width 0.25s ease;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .rec-panel {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .rec-title {
       font-size: 14px;
-      font-weight: 900;
+      font-weight: 800;
       color: #ffffff;
     }
 
     .rec-desc {
       font-size: 12px;
-      color: #a1a1aa;
-      line-height: 1.45;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
     .rec-blocks {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
+      margin-top: 2px;
     }
 
     .rec-block-chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid #30303e;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       color: #e4e4e7;
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
     }
 
     .rec-avoid {
       font-size: 11px;
-      color: #ff6b78;
-      font-weight: 700;
+      color: #ff7a85;
+      font-weight: 600;
     }
 
     .rec-apply-btn {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccff00;
-      background: rgba(204, 255, 0, 0.14);
-      color: #ccff00;
+      padding: 11px;
+      border-radius: var(--radius-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-elevated);
+      color: #ffffff;
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .rec-apply-btn:active {
-      transform: scale(0.99);
-    }
-
-    /* Workout Items */
+    /* 운동 기록 카드 */
     .list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .item {
-      background: #16161d;
-      border: 1px solid #262630;
-      border-left: 4px solid #ff2a3c;
-      border-radius: 8px;
-      padding: 11px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 13px 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .item.CARDIO { border-left-color: #00e5ff; }
-    .item.STRENGTH { border-left-color: #ccff00; }
-    .item.DRILL { border-left-color: #a855f7; }
+    .item-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .item.CARDIO .cat-dot { background: var(--cyan); }
+    .item.STRENGTH .cat-dot { background: var(--lime); }
+    .item.DRILL .cat-dot { background: #a855f7; }
 
     .item-title {
       font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 2px;
+      font-size: 15px;
+      color: #ffffff;
     }
 
     .item-sub {
       font-size: 12px;
-      color: #9898a6;
+      color: var(--text-secondary);
+      padding-left: 16px;
     }
 
-    .item-btns {
+    .del-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .item-controls-row {
       display: flex;
-      gap: 4px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .sm-btn {
-      width: 28px;
-      height: 28px;
-      background: #22222b;
-      border: 1px solid #32323e;
-      color: #fff;
-      border-radius: 6px;
-      font-weight: bold;
+    .rpe-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .rpe-pill.rpe-low { background: rgba(0, 229, 255, 0.1); color: #5ceeff; }
+    .rpe-pill.rpe-mid { background: rgba(204, 255, 0, 0.1); color: #d4ff33; }
+    .rpe-pill.rpe-high { background: rgba(255, 170, 0, 0.12); color: #ffbd44; }
+    .rpe-pill.rpe-max { background: rgba(255, 42, 60, 0.14); color: #ff6b78; }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .capsule-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .capsule-stepper span {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 6px;
+    }
+
+    .cap-btn {
+      width: 25px;
+      height: 25px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .big-cta {
       width: 100%;
-      padding: 14px;
-      background: #ff2a3c;
+      padding: 15px;
+      background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 42, 60, 0.25);
     }
 
-    /* Round Bell Timer Panel */
+    /* =========================================================
+       [탭 2: 라운드 벨 타이머 화면]
+       ========================================================= */
     .timer-stage {
-      background: #0d0d12;
-      border: 2px solid #2a2a36;
-      border-radius: 14px;
-      padding: 22px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 28px 18px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: all 0.25s ease;
     }
 
     .timer-stage.phase-work {
-      border-color: #ff2a3c;
-      background: radial-gradient(circle at top, rgba(255, 42, 60, 0.16), #0d0d12 75%);
+      border-color: rgba(255, 42, 60, 0.4);
+      background: radial-gradient(circle at top, rgba(255, 42, 60, 0.14), var(--bg-surface) 75%);
     }
 
     .timer-stage.phase-warn {
-      border-color: #ffaa00;
-      background: radial-gradient(circle at top, rgba(255, 170, 0, 0.24), #0d0d12 75%);
+      border-color: rgba(255, 170, 0, 0.5);
+      background: radial-gradient(circle at top, rgba(255, 170, 0, 0.2), var(--bg-surface) 75%);
     }
 
     .timer-stage.phase-rest {
-      border-color: #00e5ff;
-      background: radial-gradient(circle at top, rgba(0, 229, 255, 0.16), #0d0d12 75%);
+      border-color: rgba(0, 229, 255, 0.4);
+      background: radial-gradient(circle at top, rgba(0, 229, 255, 0.14), var(--bg-surface) 75%);
     }
 
     .timer-status-pill {
-      font-family: monospace;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      padding: 4px 12px;
-      border-radius: 99px;
-      background: #1f1f29;
-      color: #d4d4dc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
     }
 
-    .phase-work .timer-status-pill {
-      background: #ff2a3c;
-      color: #fff;
-    }
-
-    .phase-warn .timer-status-pill {
-      background: #ffaa00;
-      color: #09090b;
-    }
-
-    .phase-rest .timer-status-pill {
-      background: #00e5ff;
-      color: #09090b;
-    }
+    .phase-work .timer-status-pill { background: var(--accent); color: #fff; }
+    .phase-warn .timer-status-pill { background: var(--amber); color: #09090b; }
+    .phase-rest .timer-status-pill { background: var(--cyan); color: #09090b; }
 
     .timer-round-label {
-      font-size: 15px;
-      font-weight: 800;
-      color: #a1a1aa;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .timer-clock {
-      font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: 74px;
+      font-size: 76px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -0.02em;
       color: #ffffff;
-      margin: 4px 0;
+      margin: 4px 0 8px;
     }
 
-    .phase-warn .timer-clock {
-      color: #ffaa00;
-    }
-
-    .phase-rest .timer-clock {
-      color: #00e5ff;
-    }
+    .phase-warn .timer-clock { color: var(--amber); }
+    .phase-rest .timer-clock { color: var(--cyan); }
 
     .timer-progress-track {
       width: 100%;
-      height: 8px;
-      background: #1f1f28;
-      border-radius: 99px;
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-pill);
       overflow: hidden;
-      margin-top: 4px;
     }
 
     .timer-progress-fill {
       height: 100%;
       width: 100%;
-      background: #ff2a3c;
+      background: var(--accent);
       transition: width 0.25s linear, background-color 0.2s ease;
     }
 
-    .phase-warn .timer-progress-fill {
-      background: #ffaa00;
-    }
-
-    .phase-rest .timer-progress-fill {
-      background: #00e5ff;
-    }
+    .phase-warn .timer-progress-fill { background: var(--amber); }
+    .phase-rest .timer-progress-fill { background: var(--cyan); }
 
     .timer-controls {
       display: grid;
@@ -763,43 +950,43 @@
     }
 
     .timer-btn-main {
-      padding: 14px;
-      border-radius: 9px;
+      padding: 15px;
+      border-radius: 13px;
       border: none;
-      background: #ff2a3c;
+      background: var(--accent);
       color: #fff;
       font-size: 15px;
-      font-weight: 900;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .timer-btn-main.paused {
-      background: #ccff00;
+      background: var(--lime);
       color: #09090b;
     }
 
     .timer-btn-sub {
-      padding: 14px 6px;
-      border-radius: 9px;
-      background: #202029;
-      border: 1px solid #32323e;
-      color: #f4f4f6;
+      padding: 15px 6px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .cfg-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 8px;
     }
 
     .cfg-item {
-      background: #0d0d11;
-      border: 1px solid #262632;
-      border-radius: 7px;
-      padding: 8px 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 9px 4px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -808,8 +995,8 @@
 
     .cfg-item label {
       font-size: 10px;
-      color: #9898a6;
-      font-weight: 700;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
     .cfg-item input {
@@ -822,115 +1009,141 @@
       text-align: center;
     }
 
-    .cfg-item input:focus {
-      outline: none;
-      color: #ff2a3c;
-    }
-
     .timer-log-box {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #2c2c38;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .timer-log-row {
+      display: grid;
+      grid-template-columns: 1fr 122px;
+      gap: 8px;
+    }
+
+    .rpe-select {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      padding: 8px;
+      border-radius: var(--radius-inner);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .btn-log-rounds {
       width: 100%;
       padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #ccff00;
-      background: rgba(204, 255, 0, 0.14);
-      color: #ccff00;
+      border-radius: var(--radius-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-elevated);
+      color: #ffffff;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
     }
 
-    /* Studio */
-    .mode-row {
+    /* =========================================================
+       [탭 3: 스탠드얼론 포스터 & SNS 카드 스튜디오]
+       ========================================================= */
+    .style-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: var(--radius-inner);
+      gap: 3px;
     }
 
-    .mode-btn {
-      padding: 9px 4px;
-      background: #0d0d11;
-      border: 1px solid #2e2e3a;
-      color: #9898a6;
-      font-size: 12px;
+    .seg-pill-group {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: var(--radius-inner);
+      gap: 3px;
+    }
+
+    .seg-pill-opt {
+      flex: 1;
+      padding: 8px 2px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
       font-weight: 700;
-      border-radius: 7px;
+      border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .mode-btn.active {
-      border-color: #ff2a3c;
-      background: rgba(255, 42, 60, 0.16);
-      color: #fff;
+    .seg-pill-opt.active {
+      background: var(--bg-interactive);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .colors {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .dot.active {
+      border-color: #fff;
+      transform: scale(1.18);
+    }
+
+    .photo-bar {
       display: flex;
       gap: 8px;
       align-items: center;
     }
 
-    .dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #3a3a48;
-      cursor: pointer;
-    }
-
-    .dot.active {
-      border-color: #fff;
-      transform: scale(1.15);
-    }
-
-    .photo-bar {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px dashed #2c2c38;
-    }
-
     .photo-upload-btn {
       flex: 1;
-      background: #22222b;
-      border: 1px solid #3c3c4c;
-      color: #f4f4f6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
       font-size: 12px;
-      font-weight: 800;
-      padding: 9px 10px;
-      border-radius: 7px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: var(--radius-inner);
       cursor: pointer;
       text-align: center;
     }
 
     .photo-remove-btn {
       display: none;
-      background: rgba(255, 42, 60, 0.16);
-      border: 1px solid #ff2a3c;
-      color: #ff4d5d;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 42, 60, 0.35);
+      color: #ff7a85;
       font-size: 12px;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 7px;
+      padding: 9px 12px;
+      border-radius: var(--radius-inner);
       cursor: pointer;
     }
 
     .overlay-adjust {
-      display: flex;
+      display: none;
       flex-direction: column;
-      gap: 8px;
-      background: #0d0d11;
-      border: 1px solid #24242e;
-      border-radius: 7px;
-      padding: 8px 10px;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-inner);
+      padding: 11px 12px;
     }
 
     .pos-group {
@@ -939,54 +1152,67 @@
     }
 
     .pos-btn {
-      background: #1c1c24;
-      border: 1px solid #2e2e3a;
-      color: #9898a6;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
     .pos-btn.active {
-      background: #f4f4f6;
+      background: #ffffff;
       color: #09090b;
-      border-color: #f4f4f6;
+      border-color: #ffffff;
     }
 
-    .dim-row {
-      display: none;
+    .slider-control-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       font-size: 11px;
-      color: #9898a6;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    .dim-row input[type="range"] {
+    .slider-control-row span:first-child {
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .slider-control-row span:last-child {
+      width: 38px;
+      text-align: right;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .slider-control-row input[type="range"] {
       flex: 1;
-      accent-color: #ff2a3c;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .preview-box {
       width: 100%;
       aspect-ratio: 9 / 16;
-      max-height: 500px;
-      border-radius: 10px;
-      border: 1px solid #2c2c38;
+      max-height: 540px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background-color: #181820;
-      background-image:
-        linear-gradient(45deg, #242430 25%, transparent 25%),
-        linear-gradient(-45deg, #242430 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #242430 75%),
-        linear-gradient(-45deg, transparent 75%, #242430 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #0d0d12;
+      margin: 0 auto;
+    }
+
+    .preview-box.ratio-4-5 {
+      aspect-ratio: 4 / 5;
+      max-height: 460px;
     }
 
     .preview-box img {
@@ -994,183 +1220,218 @@
       width: auto;
       max-width: 100%;
       display: block;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
 
     .help-tip {
       font-size: 11px;
-      color: #9898a6;
+      color: var(--text-secondary);
       text-align: center;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #fff;
-      color: #000;
+      background: #ffffff;
+      color: #09090b;
       font-weight: 800;
       font-size: 12px;
-      padding: 8px 16px;
-      border-radius: 99px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
       display: none;
       z-index: 150;
       white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Header: Google One-Click Login -->
+  <!-- =========================================================
+       [화면 A] 로그인되지 않은 첫 사용자에게 가장 먼저 표시되는 시작 화면
+       ========================================================= -->
+  <div class="login-gate" id="loginGateScreen">
+    <div class="gate-top">
+      <div class="brand-mark"><span>FIGHT</span> LOG</div>
+
+      <h1 class="gate-title">훈련과 회복을 기록하는<br>나만의 파이트 캠프</h1>
+
+      <p class="gate-subtitle">
+        Google 계정 한 번으로 로그인하세요. 기기를 바꾸거나 브라우저를 초기화해도 모든 라운드, RPE 피로도, 훈련 기록이 자동으로 동기화됩니다.
+      </p>
+
+      <div class="gate-features">
+        <div class="gate-feature-item">
+          <div class="gate-feature-icon">🥊</div>
+          <span>3분 라운드 · 30초 알림 · 1분 휴식 자동 복싱 벨</span>
+        </div>
+        <div class="gate-feature-item">
+          <div class="gate-feature-icon">⚡</div>
+          <span>Session-RPE 기반 근신경·심폐 피로도 &amp; 루틴 추천</span>
+        </div>
+        <div class="gate-feature-item">
+          <div class="gate-feature-icon">🎨</div>
+          <span>Bento · 에디토리얼 · Neon Aura · Ticket 고화질 카드</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate-bottom">
+      <div class="auth-error" id="gateErrorBox"></div>
+
+      <button type="button" class="btn-google-oauth" id="googleLoginSubmitBtn" onclick="startGoogleOAuth()">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span id="googleLoginBtnText">Google로 계속하기</span>
+      </button>
+
+      <button type="button" class="gate-guest-btn" onclick="enterGuestMode()">
+        로그인 없이 이 기기에서 먼저 둘러보기
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       [화면 B] 로그인 완료 후 표시되는 메인 대시보드
+       ========================================================= -->
+  <div class="wrap" id="mainAppWrap">
+    <!-- 상단 헤더 -->
     <div class="header">
-      <div class="logo"><span>FIGHT</span> LOG</div>
+      <div class="brand-mark"><span>FIGHT</span> LOG</div>
       <div class="header-actions">
-        <button type="button" class="auth-btn" id="authHeaderBtn" onclick="onHeaderAuthClick()">
-          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
+        <button type="button" class="auth-pill-btn" id="authHeaderBtn" onclick="onHeaderAuthClick()">
           <span>Google 로그인</span>
         </button>
-        <button type="button" class="mini-btn" id="logoutHeaderBtn" style="display:none;" onclick="logoutUser()">로그아웃</button>
-        <button type="button" class="mini-btn" onclick="loadSample()">샘플</button>
-        <button type="button" class="mini-btn" onclick="clearToday()">비우기</button>
+        <button type="button" class="icon-more-btn" id="moreMenuBtn" onclick="toggleMoreMenu(event)" aria-label="더보기">⋯</button>
+      </div>
+
+      <div class="more-dropdown" id="moreDropdown">
+        <button type="button" class="dropdown-item" onclick="loadSample(); closeMoreMenu();">✨ 샘플 루틴 채우기</button>
+        <button type="button" class="dropdown-item" onclick="clearToday(); closeMoreMenu();">🧹 오늘 기록 비우기</button>
+        <button type="button" class="dropdown-item danger" id="logoutDropdownItem" style="display:none;" onclick="logoutUser(); closeMoreMenu();">🚪 로그아웃</button>
       </div>
     </div>
 
-    <!-- Google OAuth Login Modal -->
-    <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
-      <div class="modal-card">
-        <div class="modal-top-bar">
-          <span class="modal-badge">FIGHT CAMP SYNC</span>
-          <button type="button" class="mini-btn" onclick="closeAuthModal()">✕</button>
-        </div>
-
-        <div class="modal-heading">구글 계정 한 번으로<br>모든 훈련 기록을 보관하세요</div>
-
-        <div class="modal-desc">
-          별도 비밀번호 없이 Google 계정으로 바로 로그인됩니다. 브라우저 캐시를 지우거나 기기를 바꿔도 모든 라운드·체중·회복 기록이 자동으로 동기화됩니다.
-        </div>
-
-        <div class="auth-error" id="authErrorBox"></div>
-
-        <button type="button" class="btn-google-oauth" id="googleLoginSubmitBtn" onclick="startGoogleOAuth()">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Google로 계속하기</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Date & Weight -->
+    <!-- 날짜 스테퍼 바 -->
     <div class="top-panel">
       <div class="row-between">
-        <div class="date-box">
+        <div class="date-stepper">
           <button type="button" class="arrow-btn" onclick="moveDate(-1)">◀</button>
-          <input type="date" id="dateInput" onchange="onDateChange(this.value)" />
+          <input type="date" id="dateInput" class="num-tabular" onchange="onDateChange(this.value)" />
           <button type="button" class="arrow-btn" onclick="moveDate(1)">▶</button>
         </div>
-        <button type="button" class="mini-btn" onclick="copyYesterday()">어제 루틴 복사</button>
-      </div>
-
-      <div class="weight-row">
-        <div>
-          현재 <input type="number" step="0.1" id="curWeight" oninput="updateWeight()" placeholder="67.0" /> kg
-          &nbsp;|&nbsp;
-          계체 <input type="number" step="0.1" id="tarWeight" oninput="updateWeight()" placeholder="65.0" /> kg
-        </div>
-        <span class="badge" id="weightBadge">체중 미입력</span>
+        <button type="button" class="ghost-pill-btn" onclick="copyYesterday()">어제 루틴 복사</button>
       </div>
     </div>
 
-    <!-- Tabs -->
-    <div class="tabs">
-      <button type="button" class="tab active" id="tabBtnLog" onclick="switchTab('log')">1. 운동 기록</button>
-      <button type="button" class="tab" id="tabBtnTimer" onclick="switchTab('timer')">2. 라운드 벨</button>
-      <button type="button" class="tab" id="tabBtnCard" onclick="switchTab('card')">3. SNS 카드</button>
+    <!-- 모던 세그먼트 컨트롤 탭바 -->
+    <div class="tabs-wrapper">
+      <div class="segmented-control">
+        <button type="button" class="seg-tab active" id="tabBtnLog" onclick="switchTab('log')">운동 기록</button>
+        <button type="button" class="seg-tab" id="tabBtnTimer" onclick="switchTab('timer')">라운드 벨</button>
+        <button type="button" class="seg-tab" id="tabBtnCard" onclick="switchTab('card')">SNS 카드</button>
+      </div>
     </div>
 
-    <!-- Panel 1: Log -->
+    <!-- =========================================================
+         [탭 1] 운동 기록 & 원형 회복도 대시보드 패널
+         ========================================================= -->
     <div class="panel active" id="panelLog">
       <div class="card-box">
         <div class="row-between">
-          <span class="label-small">한 줄 입력 (엔터 또는 추가 버튼)</span>
-          <button type="button" class="mini-btn" style="padding:3px 8px; font-size:11px;" onclick="toggleCustom()">+ 세부 입력</button>
+          <span class="label-small">빠른 입력 (뒤에 RPE 1~10 추가 가능)</span>
+          <button type="button" class="ghost-pill-btn" style="padding:4px 10px; font-size:11px;" onclick="toggleCustom()">+ 세부 입력</button>
         </div>
 
         <div class="input-group">
-          <input type="text" class="text-input" id="quickText" placeholder="예: 샌드백 6R 3분, 로드워크 10km 43:20" onkeydown="if(event.key==='Enter') addQuick()" />
+          <input type="text" class="text-input" id="quickText" placeholder="예: 샌드백 6R 3분 RPE 8, 로드워크 10km @7" onkeydown="if(event.key==='Enter') addQuick()" />
           <button type="button" class="primary-btn" onclick="addQuick()">추가</button>
         </div>
 
         <div class="chips" id="presetChips"></div>
 
-        <!-- Custom Block Form -->
         <div class="custom-box" id="customBox">
-          <select id="custCat">
-            <option value="ROUND">🥊 라운드 (복싱/MMA)</option>
-            <option value="CARDIO">🏃 로드워크 / 유산소</option>
-            <option value="STRENGTH">🏋️ 스트렝스 / 웨이트</option>
-            <option value="DRILL">⚡ 드릴 / 코어</option>
-          </select>
+          <div class="custom-row">
+            <select id="custCat">
+              <option value="ROUND">🥊 라운드 (복싱/MMA)</option>
+              <option value="CARDIO">🏃 로드워크 / 유산소</option>
+              <option value="STRENGTH">🏋️ 스트렝스 / 웨이트</option>
+              <option value="DRILL">⚡ 드릴 / 코어</option>
+            </select>
+            <select id="custRpe">
+              <option value="4">RPE 4 · 가벼운 회복</option>
+              <option value="5">RPE 5 · 여유 있음</option>
+              <option value="6">RPE 6 · 적당한 강도</option>
+              <option value="7" selected>RPE 7 · 집중 훈련</option>
+              <option value="8">RPE 8 · 고강도 훈련</option>
+              <option value="9">RPE 9 · 실전 전력투구</option>
+              <option value="10">RPE 10 · 최대 한계 돌파</option>
+            </select>
+          </div>
           <input type="text" id="custName" placeholder="종목명 (예: 미트 치기, 1kg 덤벨 쉐도우)" />
           <div class="custom-row">
             <input type="text" id="custVol" placeholder="횟수/라운드/무게 (예: 5R)" />
             <input type="text" id="custTime" placeholder="시간/페이스 (예: 3분 휴식 60초)" />
           </div>
-          <button type="button" class="primary-btn" style="padding:10px;" onclick="addCustom()">커스텀 종목 추가</button>
+          <button type="button" class="primary-btn" style="padding:11px;" onclick="addCustom()">커스텀 종목 추가</button>
         </div>
       </div>
 
-      <!-- KPIs -->
       <div class="kpis">
-        <div class="kpi"><strong id="kpiRounds">0 R</strong><span>총 라운드</span></div>
-        <div class="kpi kpi-editable">
+        <div class="kpi"><strong id="kpiRounds" class="num-tabular">0 R</strong><span>총 라운드</span></div>
+        <div class="kpi">
           <div class="kpi-input-wrap">
-            <input type="number" id="kpiDurationInput" min="0" max="999" placeholder="0" oninput="updateDuration(this.value)" />
+            <input type="number" id="kpiDurationInput" class="num-tabular" min="0" max="999" placeholder="0" oninput="updateDuration(this.value)" />
             <span>MIN</span>
           </div>
-          <span>총 훈련시간 (직접입력)</span>
+          <span>총 훈련시간</span>
         </div>
-        <div class="kpi"><strong id="kpiCount">0 개</strong><span>운동 블록</span></div>
+        <div class="kpi"><strong id="kpiCount" class="num-tabular">0 개</strong><span>운동 블록</span></div>
       </div>
 
-      <!-- Recovery & Daily Suggested Workout Coach Card -->
       <div class="coach-card" id="coachCard">
-        <div class="coach-top">
-          <span class="coach-tag">⚡ RECOVERY &amp; NEXT ROUTINE</span>
-          <div class="readiness-pill">
-            <span>오늘 회복도</span>
-            <span class="readiness-score" id="readinessScore">100%</span>
-            <span id="readinessLabel" style="font-size:11px;">최상</span>
+        <div class="coach-hero">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 84 84">
+              <circle class="ring-track" cx="42" cy="42" r="35"></circle>
+              <circle class="ring-progress" id="recoveryRingCircle" cx="42" cy="42" r="35"></circle>
+            </svg>
+            <div class="ring-center-text">
+              <strong id="readinessScore" class="num-tabular">100%</strong>
+              <span id="readinessLabel">최상</span>
+            </div>
+          </div>
+
+          <div class="coach-metrics">
+            <div class="coach-header-line">
+              <span class="coach-kicker">RECOVERY &amp; LOAD</span>
+              <span class="today-au-badge num-tabular" id="todayLoadSummary">0 AU · RPE -</span>
+            </div>
+
+            <div class="f-bar-item">
+              <div class="f-bar-head"><span>근신경 피로 (CNS)</span><span id="cnsPctLabel" class="num-tabular">0%</span></div>
+              <div class="f-track"><div class="f-fill" id="cnsFill" style="width:0%; background:#ff2a3c;"></div></div>
+            </div>
+
+            <div class="f-bar-item">
+              <div class="f-bar-head"><span>심폐·대사 피로</span><span id="cardioPctLabel" class="num-tabular">0%</span></div>
+              <div class="f-track"><div class="f-fill" id="cardioFill" style="width:0%; background:#00e5ff;"></div></div>
+            </div>
           </div>
         </div>
 
-        <div class="fatigue-bars">
-          <div class="f-bar-item">
-            <div class="f-bar-head"><span>근신경 피로 (CNS)</span><span id="cnsPctLabel">0%</span></div>
-            <div class="f-track"><div class="f-fill" id="cnsFill" style="width:0%; background:#ff2a3c;"></div></div>
-          </div>
-          <div class="f-bar-item">
-            <div class="f-bar-head"><span>심폐·대사 피로</span><span id="cardioPctLabel">0%</span></div>
-            <div class="f-track"><div class="f-fill" id="cardioFill" style="width:0%; background:#00e5ff;"></div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="rec-title" id="recTitle">고강도 실전 파이트 세션 권장</div>
+        <div class="rec-panel">
+          <div class="rec-title" id="recTitle">고강도 파이트 캠프 피크 세션</div>
           <div class="rec-desc" id="recDesc">최근 누적 피로가 낮습니다. 스파링 또는 고강도 샌드백 인터벌로 최대 출력을 끌어올리세요.</div>
+          <div class="rec-blocks" id="recBlocks"></div>
+          <div class="rec-avoid" id="recAvoid"></div>
         </div>
-
-        <div class="rec-blocks" id="recBlocks"></div>
-        <div class="rec-avoid" id="recAvoid"></div>
 
         <button type="button" class="rec-apply-btn" onclick="applyRecommendedRoutine()">
           + 추천 루틴 오늘 일지에 원클릭 추가하기
@@ -1182,12 +1443,14 @@
       <button type="button" class="big-cta" onclick="switchTab('card')">📸 오늘 기록으로 SNS 카드 만들기 →</button>
     </div>
 
-    <!-- Panel 2: Round Bell Timer -->
+    <!-- =========================================================
+         [탭 2] 라운드 벨 타이머 패널
+         ========================================================= -->
     <div class="panel" id="panelTimer">
       <div class="timer-stage" id="timerStage">
-        <span class="timer-status-pill" id="timerStatusPill">READY // 대기중</span>
-        <div class="timer-round-label" id="timerRoundLabel">ROUND 1 / 6</div>
-        <div class="timer-clock" id="timerClock">03:00</div>
+        <span class="timer-status-pill" id="timerStatusPill">READY · 대기중</span>
+        <div class="timer-round-label num-tabular" id="timerRoundLabel">ROUND 1 / 6</div>
+        <div class="timer-clock num-tabular" id="timerClock">03:00</div>
         <div class="timer-progress-track">
           <div class="timer-progress-fill" id="timerProgressFill"></div>
         </div>
@@ -1201,33 +1464,41 @@
 
       <div class="card-box">
         <div class="row-between">
-          <span class="label-small">라운드 설정 (기본 3분 운동 / 30초 전 알림 / 1분 휴식)</span>
-          <button type="button" class="mini-btn" style="padding:3px 8px; font-size:11px;" onclick="testBellSounds()">🔔 벨/알림 테스트</button>
+          <span class="label-small">라운드 설정 (3분 운동 · 30초 알림 · 1분 휴식)</span>
+          <button type="button" class="ghost-pill-btn" style="padding:4px 10px; font-size:11px;" onclick="testBellSounds()">🔔 벨 테스트</button>
         </div>
 
         <div class="cfg-grid">
           <div class="cfg-item">
             <label>목표 라운드</label>
-            <input type="number" id="cfgRounds" value="6" min="1" max="30" onchange="onTimerConfigChange()" />
+            <input type="number" id="cfgRounds" class="num-tabular" value="6" min="1" max="30" onchange="onTimerConfigChange()" />
           </div>
           <div class="cfg-item">
             <label>운동 (분)</label>
-            <input type="number" id="cfgWorkMin" value="3" min="1" max="30" onchange="onTimerConfigChange()" />
+            <input type="number" id="cfgWorkMin" class="num-tabular" value="3" min="1" max="30" onchange="onTimerConfigChange()" />
           </div>
           <div class="cfg-item">
             <label>종료전 알림(초)</label>
-            <input type="number" id="cfgWarnSec" value="30" min="0" max="120" onchange="onTimerConfigChange()" />
+            <input type="number" id="cfgWarnSec" class="num-tabular" value="30" min="0" max="120" onchange="onTimerConfigChange()" />
           </div>
           <div class="cfg-item">
             <label>휴식 (분)</label>
-            <input type="number" id="cfgRestMin" value="1" min="0" max="15" onchange="onTimerConfigChange()" />
+            <input type="number" id="cfgRestMin" class="num-tabular" value="1" min="0" max="15" onchange="onTimerConfigChange()" />
           </div>
         </div>
 
         <div class="timer-log-box">
-          <span class="label-small">훈련 완료 후 오늘 일지에 바로 반영</span>
-          <div class="input-group">
-            <input type="text" class="text-input" id="timerDrillName" value="샌드백 / 미트" placeholder="종목명 입력 (예: 스파링, 쉐도우)" style="padding:8px 10px; font-size:13px;" />
+          <span class="label-small">완료된 라운드와 RPE 강도를 선택해 일지에 반영</span>
+          <div class="timer-log-row">
+            <input type="text" class="text-input" id="timerDrillName" value="샌드백 / 미트" placeholder="종목명 (예: 스파링, 쉐도우)" style="padding:9px 11px; font-size:13px;" />
+            <select class="rpe-select" id="timerRpeSelect">
+              <option value="5">RPE 5 (가벼움)</option>
+              <option value="6">RPE 6 (보통)</option>
+              <option value="7">RPE 7 (집중)</option>
+              <option value="8" selected>RPE 8 (고강도)</option>
+              <option value="9">RPE 9 (실전 전력)</option>
+              <option value="10">RPE 10 (한계)</option>
+            </select>
           </div>
           <button type="button" class="btn-log-rounds" id="btnLogRounds" onclick="logCompletedRounds()">
             + 완료된 라운드 오늘 기록에 추가하기 (현재 0R 완료)
@@ -1236,68 +1507,98 @@
       </div>
     </div>
 
-    <!-- Panel 3: SNS Card -->
+    <!-- =========================================================
+         [탭 3] 스탠드얼론 포스터 & SNS 카드 스튜디오
+         ========================================================= -->
     <div class="panel" id="panelCard">
       <div class="card-box">
-        <div class="mode-row">
-          <button type="button" class="mode-btn active" id="modeSticker" onclick="setCardMode('sticker')">스티커 / 사진합성</button>
-          <button type="button" class="mode-btn" id="modePoster" onclick="setCardMode('poster')">다크 포스터</button>
-          <button type="button" class="mode-btn" id="modeWeighin" onclick="setCardMode('weighin')">계체량 스탯</button>
+        <!-- 1행: 디자인 프리셋 (단독 포스터 4종: Bento / 에디토리얼 / Neon Aura / Fight Pass + 사진합성) -->
+        <div class="style-grid">
+          <button type="button" class="seg-pill-opt active" id="modeBento" onclick="setCardMode('bento')">Bento</button>
+          <button type="button" class="seg-pill-opt" id="modeEditorial" onclick="setCardMode('editorial')">에디토리얼</button>
+          <button type="button" class="seg-pill-opt" id="modeAura" onclick="setCardMode('aura')">Neon Aura</button>
+          <button type="button" class="seg-pill-opt" id="modeTicket" onclick="setCardMode('ticket')">Fight Pass</button>
+          <button type="button" class="seg-pill-opt" id="modePhoto" onclick="setCardMode('photo')">사진합성</button>
         </div>
 
+        <!-- 2행: 비율 전환(9:16 스토리 vs 4:5 피드) & 포인트 컬러 선택 -->
         <div class="row-between">
-          <input type="text" class="text-input" id="cardTitle" value="FIGHT CAMP // SESSION" oninput="renderCard()" style="padding:7px 10px; font-size:12px;" />
+          <div class="seg-pill-group" style="width:154px;">
+            <button type="button" class="seg-pill-opt active" id="ratio916" onclick="setCardRatio('9:16')">9:16 스토리</button>
+            <button type="button" class="seg-pill-opt" id="ratio45" onclick="setCardRatio('4:5')">4:5 피드</button>
+          </div>
           <div class="colors">
             <div class="dot active" style="background:#ff2a3c" onclick="setCardColor('#ff2a3c', this)"></div>
             <div class="dot" style="background:#ccff00" onclick="setCardColor('#ccff00', this)"></div>
             <div class="dot" style="background:#00e5ff" onclick="setCardColor('#00e5ff', this)"></div>
-            <div class="dot" style="background:#ffffff" onclick="setCardColor('#ffffff', this)"></div>
-            <div class="dot" style="background:#111111" onclick="setCardColor('#111111', this)"></div>
+            <div class="dot" style="background:#a855f7" onclick="setCardColor('#a855f7', this)"></div>
+            <div class="dot" style="background:#ff9500" onclick="setCardColor('#ff9500', this)"></div>
           </div>
         </div>
 
-        <div class="photo-bar">
-          <input type="file" id="bgPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this)" />
-          <button type="button" class="photo-upload-btn" onclick="document.getElementById('bgPhotoInput').click()">📷 배경 사진 불러오기 (거울샷/글러브)</button>
-          <button type="button" class="photo-remove-btn" id="btnRemovePhoto" onclick="removePhoto()">✕ 사진 제거</button>
+        <!-- 3행: 상단 세션 헤더 문구 & 하단 한줄 메모 -->
+        <div class="custom-row" style="grid-template-columns: 1.15fr 1fr;">
+          <input type="text" class="text-input" id="cardTitle" value="FIGHT CAMP // SESSION" placeholder="상단 세션 타이틀" oninput="renderCard()" style="padding:9px 11px; font-size:12px;" />
+          <input type="text" class="text-input" id="cardNote" value="" placeholder="한줄 메모 (선택·하단 표시)" oninput="renderCard()" style="padding:9px 11px; font-size:12px;" />
         </div>
 
-        <div class="overlay-adjust" id="overlayAdjustBox">
+        <!-- 사진합성 모드 선택 시에만 열리는 배경 사진 컨트롤 -->
+        <div class="overlay-adjust" id="photoControlsPanel">
+          <div class="photo-bar">
+            <input type="file" id="bgPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this)" />
+            <button type="button" class="photo-upload-btn" onclick="document.getElementById('bgPhotoInput').click()">📷 배경 사진 불러오기 (거울샷/글러브)</button>
+            <button type="button" class="photo-remove-btn" id="btnRemovePhoto" onclick="removePhoto()">✕ 제거</button>
+          </div>
+
           <div class="row-between">
-            <span class="label-small">스티커 배치 위치</span>
+            <span class="label-small">HUD 배치 위치</span>
             <div class="pos-group">
-              <button type="button" class="pos-btn active" id="posTop" onclick="setStickerPos('top')">상단</button>
+              <button type="button" class="pos-btn" id="posTop" onclick="setStickerPos('top')">상단</button>
               <button type="button" class="pos-btn" id="posMid" onclick="setStickerPos('mid')">중앙</button>
-              <button type="button" class="pos-btn" id="posBtm" onclick="setStickerPos('btm')">하단</button>
+              <button type="button" class="pos-btn active" id="posBtm" onclick="setStickerPos('btm')">하단</button>
             </div>
           </div>
-          <div class="dim-row" id="dimControlRow">
-            <span>사진 어둡기</span>
-            <input type="range" id="photoDimSlider" min="0" max="0.75" step="0.05" value="0.3" oninput="updatePhotoDim(this.value)" />
-            <span id="dimValLabel">30%</span>
+
+          <div class="slider-control-row">
+            <span>비네팅 강도</span>
+            <input type="range" id="vignetteSlider" min="0" max="0.92" step="0.04" value="0.68" oninput="updateVignette(this.value)" />
+            <span id="vignetteValLabel" class="num-tabular">68%</span>
+          </div>
+
+          <div id="photoFramingGroup" style="display:none; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid var(--border-hairline);">
+            <div class="slider-control-row">
+              <span>사진 상하 이동</span>
+              <input type="range" id="photoYSlider" min="-0.5" max="0.5" step="0.02" value="0" oninput="updatePhotoY(this.value)" />
+              <span id="photoYLabel" class="num-tabular">0%</span>
+            </div>
+            <div class="slider-control-row">
+              <span>사진 확대</span>
+              <input type="range" id="photoZoomSlider" min="1" max="1.6" step="0.02" value="1" oninput="updatePhotoZoom(this.value)" />
+              <span id="photoZoomLabel" class="num-tabular">100%</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="preview-box">
+      <div class="preview-box" id="cardPreviewBox">
         <img id="cardPreviewImg" alt="SNS 공유 카드 미리보기" />
       </div>
-      <div class="help-tip">※ 사진을 불러오면 스티커와 한 장으로 합성됩니다. 모바일에선 이미지를 길게 눌러 저장할 수도 있습니다.</div>
+      <div class="help-tip">※ 사진 없이도 1080px 고해상도 그래프로 저장되어 인스타 스토리·피드에 바로 올릴 수 있습니다.</div>
 
       <div class="custom-row">
-        <button type="button" class="mini-btn" style="padding:12px; font-weight:800;" onclick="downloadCard()">⬇️ 완성 이미지 저장</button>
-        <button type="button" class="primary-btn" style="padding:12px;" onclick="shareCard()">📤 SNS 바로 공유</button>
+        <button type="button" class="timer-btn-sub" style="padding:13px;" onclick="downloadCard()">⬇️ 고화질 저장</button>
+        <button type="button" class="primary-btn" style="padding:13px;" onclick="shareCard()">📤 SNS 바로 공유</button>
       </div>
     </div>
   </div>
 
-  <!-- Hidden High-Res Canvas -->
+  <!-- 고해상도 이미지를 그리는 오프스크린 Canvas -->
   <canvas id="hiddenCanvas" width="1080" height="1920" style="display:none;"></canvas>
   <div class="toast" id="toast"></div>
 
   <script>
     // =========================================================
-    // 0. SUPABASE PROJECT CONFIG (배포 전 1회만 본인 값으로 입력)
+    // [0] SUPABASE 프로젝트 연결 설정 (본인의 값으로 교체하세요)
     // =========================================================
     var SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
     var SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
@@ -1311,7 +1612,7 @@
     }
 
     // =========================================================
-    // 1. SAFE STORAGE & STATE
+    // [1] 안전한 브라우저 저장소(localStorage) & 앱 상태(state) 관리
     // =========================================================
     var memStore = {};
     function safeGet(key) {
@@ -1334,21 +1635,20 @@
       } catch (e) {}
     }
 
-    var STORE_KEY = 'fight_log_data_v8';
-    var SESSION_KEY = 'fight_log_google_session_v8';
+    var STORE_KEY = 'fight_log_data_v9';
+    var SESSION_KEY = 'fight_log_google_session_v9';
     var hasLocalSavedData = false;
 
     var state = {
       days: {},
-      targetWeight: '65.0',
       updatedAt: '',
       presets: [
-        '1kg 덤벨 쉐도우 4R 3분',
-        '샌드백 6R 3분',
-        '스파링 3R 3분',
-        '줄넘기 15분',
-        '로드워크 10km 43:20',
-        '데드리프트 140kg 3x3'
+        '1kg 덤벨 쉐도우 4R 3분 RPE 8',
+        '샌드백 6R 3분 RPE 8',
+        '스파링 3R 3분 RPE 9',
+        '줄넘기 15분 RPE 6',
+        '로드워크 10km 43:20 RPE 7',
+        '데드리프트 140kg 3x3 RPE 8'
       ]
     };
 
@@ -1384,11 +1684,17 @@
     }
 
     var currentDate = dateOffsetStr(null, 0);
-    var cardMode = 'sticker';
+
+    // SNS 카드 스튜디오 설정 변수 (기본값을 단독 Bento 카드로 설정)
+    var cardRatio = '9:16';       // '9:16' (1080x1920) 또는 '4:5' (1080x1350)
+    var cardMode = 'bento';       // 'bento' | 'editorial' | 'aura' | 'ticket' | 'photo'
     var cardColor = '#ff2a3c';
     var loadedPhoto = null;
-    var stickerPos = 'top';
-    var photoDim = 0.30;
+    var stickerPos = 'btm';
+    var vignetteStrength = 0.68;
+    var photoOffsetY = 0;
+    var photoZoom = 1.0;
+
     var activeRecommendedLines = [];
     var cloudPushTimer = null;
 
@@ -1404,7 +1710,7 @@
 
     function getDay(dateKey) {
       if (!state.days[dateKey]) {
-        state.days[dateKey] = { weight: '', duration: '', items: [] };
+        state.days[dateKey] = { duration: '', items: [] };
       }
       return state.days[dateKey];
     }
@@ -1419,8 +1725,27 @@
       }, 2600);
     }
 
+    function toggleMoreMenu(e) {
+      if (e) e.stopPropagation();
+      var menu = document.getElementById('moreDropdown');
+      menu.classList.toggle('open');
+    }
+
+    function closeMoreMenu() {
+      var menu = document.getElementById('moreDropdown');
+      if (menu) menu.classList.remove('open');
+    }
+
+    document.addEventListener('click', function (e) {
+      var menu = document.getElementById('moreDropdown');
+      var btn = document.getElementById('moreMenuBtn');
+      if (menu && menu.classList.contains('open') && !menu.contains(e.target) && e.target !== btn) {
+        menu.classList.remove('open');
+      }
+    });
+
     // =========================================================
-    // 1-A. GOOGLE OAUTH LOGIN & AUTOMATIC CLOUD SYNC
+    // [1-A] 첫 화면 로그인 게이트 전환, GOOGLE OAUTH 및 클라우드 동기화
     // =========================================================
     var GOOGLE_ICON_SVG =
       '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -1429,6 +1754,34 @@
       '<path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>' +
       '<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>' +
       '</svg>';
+
+    function showLoginGate() {
+      document.getElementById('loginGateScreen').style.display = 'flex';
+      document.getElementById('mainAppWrap').style.display = 'none';
+      var btn = document.getElementById('googleLoginSubmitBtn');
+      var btnTxt = document.getElementById('googleLoginBtnText');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btnTxt.textContent = 'Google로 계속하기';
+    }
+
+    function enterMainApp() {
+      document.getElementById('loginGateScreen').style.display = 'none';
+      document.getElementById('mainAppWrap').style.display = 'flex';
+      updateAuthHeaderUI('synced');
+      renderAll();
+    }
+
+    function enterGuestMode() {
+      enterMainApp();
+      toast('게스트 모드입니다. 동기화를 원하면 상단 Google 로그인을 눌러주세요.');
+    }
+
+    function showGateError(msg) {
+      var box = document.getElementById('gateErrorBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
 
     function getUserDisplayName(user) {
       if (!user) return '계정';
@@ -1441,7 +1794,7 @@
 
     function updateAuthHeaderUI(syncState) {
       var authBtn = document.getElementById('authHeaderBtn');
-      var logoutBtn = document.getElementById('logoutHeaderBtn');
+      var logoutItem = document.getElementById('logoutDropdownItem');
 
       authBtn.classList.remove('logged-in', 'syncing');
 
@@ -1454,10 +1807,10 @@
           authBtn.classList.add('logged-in');
           authBtn.textContent = '● ' + displayName;
         }
-        logoutBtn.style.display = 'inline-block';
+        if (logoutItem) logoutItem.style.display = 'flex';
       } else {
         authBtn.innerHTML = GOOGLE_ICON_SVG + '<span>Google 로그인</span>';
-        logoutBtn.style.display = 'none';
+        if (logoutItem) logoutItem.style.display = 'none';
       }
     }
 
@@ -1465,23 +1818,9 @@
       if (authSession && authSession.user) {
         pullAccountData(false, true, false);
       } else {
-        openAuthModal();
+        document.getElementById('gateErrorBox').style.display = 'none';
+        showLoginGate();
       }
-    }
-
-    function openAuthModal() {
-      document.getElementById('authErrorBox').style.display = 'none';
-      document.getElementById('authModal').classList.add('open');
-    }
-
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
-    }
-
-    function showAuthError(msg) {
-      var box = document.getElementById('authErrorBox');
-      box.textContent = msg;
-      box.style.display = 'block';
     }
 
     function saveSession(data) {
@@ -1495,19 +1834,23 @@
     }
 
     function startGoogleOAuth() {
+      document.getElementById('gateErrorBox').style.display = 'none';
+
       if (!isBackendConfigured()) {
-        showAuthError('HTML 코드 상단의 SUPABASE_URL과 SUPABASE_ANON_KEY를 먼저 입력한 뒤 배포해 주세요.');
+        showGateError('HTML 코드 맨 위 [0] 구역의 SUPABASE_URL과 SUPABASE_ANON_KEY를 먼저 입력한 뒤 배포해 주세요.');
         return;
       }
 
       if (window.location.protocol === 'file:') {
-        showAuthError('로컬 파일(file://) 상태에서는 Google 로그인이 차단됩니다. GitHub Pages 또는 웹 주소(https://)로 접속해 주세요.');
+        showGateError('내 컴퓨터 파일(file://)로 직접 연 상태에서는 Google 로그인이 차단됩니다. GitHub Pages 주소(https://)로 접속해 주세요.');
         return;
       }
 
       var btn = document.getElementById('googleLoginSubmitBtn');
+      var btnTxt = document.getElementById('googleLoginBtnText');
       btn.disabled = true;
       btn.style.opacity = '0.75';
+      btnTxt.textContent = 'Google 로그인 페이지로 이동 중...';
 
       var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
       var redirectTo = window.location.origin + window.location.pathname;
@@ -1530,7 +1873,8 @@
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, '', window.location.pathname);
         }
-        toast('⚠️ ' + errDesc);
+        showLoginGate();
+        showGateError('Google 로그인 오류: ' + errDesc);
         return false;
       }
 
@@ -1550,7 +1894,9 @@
         return false;
       }
 
-      updateAuthHeaderUI('syncing');
+      var btnTxt = document.getElementById('googleLoginBtnText');
+      if (btnTxt) btnTxt.textContent = 'Google 계정 동기화 중...';
+
       var baseUrl = SUPABASE_URL.replace(/\/+$/, '');
 
       fetch(baseUrl + '/auth/v1/user', {
@@ -1570,11 +1916,12 @@
             refresh_token: refreshToken,
             user: user
           });
+          enterMainApp();
           pullAccountData(false, true, false);
         })
         .catch(function () {
-          updateAuthHeaderUI();
-          toast('Google 계정 정보를 불러오는 중 오류가 발생했습니다.');
+          showLoginGate();
+          showGateError('Google 계정 정보를 불러오는 중 오류가 발생했습니다. 다시 시도해 주세요.');
         });
 
       return true;
@@ -1593,7 +1940,8 @@
       }
       authSession = null;
       safeRemove(SESSION_KEY);
-      updateAuthHeaderUI();
+      document.getElementById('gateErrorBox').style.display = 'none';
+      showLoginGate();
       toast('로그아웃되었습니다');
     }
 
@@ -1737,29 +2085,104 @@
     });
 
     // =========================================================
-    // 2. RECOVERY & NEXT-WORKOUT RECOMMENDATION ENGINE (7-DAY)
+    // [2] SESSION-RPE 피로도 분석 + 원형 SVG 회복도 게이지 렌더링
     // =========================================================
+    function getRpeMeta(rpe) {
+      var val = Math.max(1, Math.min(10, parseInt(rpe, 10) || 7));
+      if (val <= 4) {
+        return { val: val, cls: 'rpe-low', color: '#00e5ff', darkColor: '#0284c7', label: '회복' };
+      } else if (val <= 6) {
+        return { val: val, cls: 'rpe-mid', color: '#ccff00', darkColor: '#4d7c0f', label: '보통' };
+      } else if (val <= 8) {
+        return { val: val, cls: 'rpe-high', color: '#ffaa00', darkColor: '#d97706', label: '고강도' };
+      } else {
+        return { val: val, cls: 'rpe-max', color: '#ff2a3c', darkColor: '#dc2626', label: '최대 한계' };
+      }
+    }
+
+    function calcItemSessionLoad(it) {
+      var rpe = Math.max(1, Math.min(10, parseInt(it.rpe, 10) || 7));
+      var name = it.name || '';
+      var metric = it.metric || '';
+      var equivMin = 15;
+
+      if (it.cat === 'ROUND') {
+        var r = it.rounds || 3;
+        var m = it.mins || 3;
+        equivMin = r * m;
+      } else if (it.cat === 'STRENGTH') {
+        var s = it.sets || 3;
+        equivMin = s * 4.5;
+      } else if (it.cat === 'CARDIO') {
+        var kmMatch = (name + ' ' + metric).match(/(\d+(?:\.\d+)?)\s*km/i);
+        var minMatch = (name + ' ' + metric).match(/(\d+)\s*분/);
+        if (kmMatch) {
+          equivMin = parseFloat(kmMatch[1]) * 4.8;
+        } else if (minMatch) {
+          equivMin = parseInt(minMatch[1], 10);
+        } else {
+          equivMin = 20;
+        }
+      } else {
+        var dMinMatch = (name + ' ' + metric).match(/(\d+)\s*분/);
+        equivMin = dMinMatch ? parseInt(dMinMatch[1], 10) : 15;
+      }
+
+      return Math.round(equivMin * rpe);
+    }
+
+    function getTodaySummaryMetrics(targetDate) {
+      var day = getDay(targetDate);
+      var totalR = 0;
+      var totalAu = 0;
+      var rpeSum = 0;
+
+      for (var i = 0; i < day.items.length; i++) {
+        var it = day.items[i];
+        if (it.cat === 'ROUND' && it.rounds) totalR += it.rounds;
+        var rpeVal = Math.max(1, Math.min(10, parseInt(it.rpe, 10) || 7));
+        totalAu += calcItemSessionLoad(it);
+        rpeSum += rpeVal;
+      }
+
+      var avgRpe = day.items.length > 0 ? (rpeSum / day.items.length).toFixed(1) : '-';
+      return {
+        totalR: totalR,
+        totalAu: totalAu,
+        avgRpe: avgRpe,
+        count: day.items.length
+      };
+    }
+
+    // 최근 7일(D-6 ~ D-0) 훈련 부하(AU) 히스토리 배열 반환
+    function getSevenDayLoadHistory(targetDate) {
+      var daysShort = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      var result = [];
+      for (var offset = -6; offset <= 0; offset++) {
+        var dKey = dateOffsetStr(targetDate, offset);
+        var summary = getTodaySummaryMetrics(dKey);
+        var dObj = new Date(dKey + 'T00:00:00');
+        var dow = isNaN(dObj.getTime()) ? '-' : daysShort[dObj.getDay()];
+        result.push({
+          date: dKey,
+          dow: dow,
+          au: summary.totalAu,
+          isToday: offset === 0
+        });
+      }
+      return result;
+    }
+
     function analyzeRecoveryAndRecommend(targetDate) {
       var cnsResidual = 0;
       var cardioResidual = 0;
-      var recentSparringCount = 0;
-      var recentHeavyStrengthCount = 0;
-      var recentLongRunCount = 0;
-      var latestWeight = NaN;
-
-      var todayData = state.days[targetDate];
-      if (todayData && todayData.weight) {
-        latestWeight = parseFloat(todayData.weight);
-      }
+      var highRpeCnsCount = 0;
+      var highRpeCardioCount = 0;
 
       for (var d = 1; d <= 7; d++) {
         var pastKey = dateOffsetStr(targetDate, -d);
         var pDay = state.days[pastKey];
         if (!pDay) continue;
-
-        if (isNaN(latestWeight) && pDay.weight) {
-          latestWeight = parseFloat(pDay.weight);
-        }
 
         var dayCns = 0;
         var dayCardio = 0;
@@ -1768,36 +2191,44 @@
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
           var name = it.name || '';
-          var metric = it.metric || '';
+          var rpe = Math.max(1, Math.min(10, parseInt(it.rpe, 10) || 7));
+
+          var rpeFactor = Math.pow(rpe / 7, 1.45);
+          var rawStress = (calcItemSessionLoad(it) / 6.5) * rpeFactor;
+
+          var cnsRatio = 0.5;
+          var cardioRatio = 0.5;
 
           if (it.cat === 'ROUND') {
-            var r = it.rounds || 3;
             var isSparring = /스파링|매스|실전/.test(name);
-            var isLight = /회복|가벼운|스텝|디펜스|쉐도우/.test(name) && !/덤벨/.test(name);
-            var mult = isSparring ? 1.55 : (isLight ? 0.65 : 1.0);
-            if (isSparring && d <= 2) recentSparringCount += 1;
-            dayCns += r * 6.2 * mult;
-            dayCardio += r * 4.8 * mult;
+            if (isSparring || rpe >= 9) {
+              cnsRatio = 0.68;
+              cardioRatio = 0.52;
+            } else {
+              cnsRatio = 0.52;
+              cardioRatio = 0.48;
+            }
+            if (d <= 2 && rpe >= 8) highRpeCnsCount += 1;
           } else if (it.cat === 'STRENGTH') {
-            var s = it.sets || 3;
-            var isHeavy = /데드|스쿼트|클린|벤치|프레스|로우|1[0-9]{2}kg|[89][0-9]kg/.test(name + ' ' + metric);
-            var sMult = isHeavy ? 1.35 : 0.95;
-            if (isHeavy && d <= 2) recentHeavyStrengthCount += 1;
-            dayCns += s * 8.0 * sMult;
-            dayCardio += s * 2.0;
+            cnsRatio = rpe >= 8 ? 0.88 : 0.78;
+            cardioRatio = 0.22;
+            if (d <= 2 && rpe >= 8) highRpeCnsCount += 1;
           } else if (it.cat === 'CARDIO') {
-            var kmMatch = (name + ' ' + metric).match(/(\d+(?:\.\d+)?)\s*km/i);
-            var minMatch = (name + ' ' + metric).match(/(\d+)\s*분/);
-            var km = kmMatch ? parseFloat(kmMatch[1]) : (minMatch ? parseInt(minMatch[1], 10) / 6 : 5);
-            var isZone2 = /회복|조깅|zone\s*2|가벼운/i.test(name);
-            var cMult = isZone2 ? 0.6 : 1.0;
-            if (km >= 7 && d <= 2) recentLongRunCount += 1;
-            dayCardio += km * 5.2 * cMult;
-            dayCns += km * 2.0 * cMult;
+            if (rpe >= 9) {
+              cnsRatio = 0.42;
+              cardioRatio = 0.78;
+            } else {
+              cnsRatio = 0.25;
+              cardioRatio = 0.75;
+            }
+            if (d <= 2 && rpe >= 8) highRpeCardioCount += 1;
           } else {
-            dayCns += 9;
-            dayCardio += 9;
+            cnsRatio = 0.45;
+            cardioRatio = 0.55;
           }
+
+          dayCns += rawStress * cnsRatio;
+          dayCardio += rawStress * cardioRatio;
         }
 
         if (items.length === 0 && pDay.duration) {
@@ -1810,32 +2241,32 @@
         cardioResidual += dayCardio * Math.exp(-0.58 * (d - 1));
       }
 
-      var targetW = parseFloat(state.targetWeight);
-      var cutDiff = (!isNaN(latestWeight) && !isNaN(targetW)) ? (latestWeight - targetW) : 0;
-      var cutPenalty = cutDiff > 0.5 ? Math.min(14, cutDiff * 4.2) : 0;
-
       var cnsPct = Math.min(100, Math.round(cnsResidual * 0.85));
       var cardioPct = Math.min(100, Math.round(cardioResidual * 0.85));
 
       var dominant = Math.max(cnsResidual, cardioResidual);
       var secondary = Math.min(cnsResidual, cardioResidual);
-      var totalLoad = dominant * 0.65 + secondary * 0.35 + cutPenalty;
+      var totalLoad = dominant * 0.65 + secondary * 0.35;
       var readiness = Math.round(Math.max(25, Math.min(100, 100 - totalLoad * 0.82)));
 
       var statusText = '최상';
       var statusColor = '#ccff00';
+      var statusDarkColor = '#4d7c0f';
       if (readiness < 58) {
         statusText = '피로 누적';
         statusColor = '#ff2a3c';
+        statusDarkColor = '#dc2626';
       } else if (readiness < 78) {
-        statusText = '보통 · 조절 필요';
+        statusText = '조절 필요';
         statusColor = '#ffaa00';
+        statusDarkColor = '#d97706';
       }
 
       var rec = {
         readiness: readiness,
         statusText: statusText,
         statusColor: statusColor,
+        statusDarkColor: statusDarkColor,
         cnsPct: cnsPct,
         cardioPct: cardioPct,
         title: '',
@@ -1845,51 +2276,42 @@
       };
 
       if (readiness < 58) {
-        rec.title = '능동적 회복(Active Recovery) & 스텝·디펜스 데이';
-        rec.desc = '최근 고강도 훈련 부하가 크게 누적되었습니다. 중추신경과 관절을 쉬게 하면서 혈류만 돌리는 가벼운 회복 세션을 권장합니다.';
+        rec.title = '능동적 회복(Active Recovery) & 저강도 스텝 데이';
+        rec.desc = '최근 고RPE 세션이 누적되어 회복도가 낮습니다. 모든 블록을 RPE 4~5 이하로 낮춰 신경계와 관절을 회복시키세요.';
         rec.lines = [
-          '회복 Zone 2 로드워크 5km',
-          '스텝·디펜스 위주 쉐도우 3R 3분',
-          '전신 가동성 스트레칭 15분'
+          '회복 Zone 2 로드워크 5km RPE 4',
+          '스텝·디펜스 위주 쉐도우 3R 3분 RPE 4',
+          '전신 가동성 스트레칭 15분 RPE 3'
         ];
-        rec.avoid = '⚠️ 피해야 할 훈련: 실전 스파링, 1RM 근접 고중량 웨이트';
-      } else if (cutDiff >= 1.2 && cutDiff <= 3.5 && readiness < 80) {
-        rec.title = '계체 감량 컨디셔닝 & 날카로움 유지 세션';
-        rec.desc = '목표 체중까지 ' + cutDiff.toFixed(1) + 'kg 남은 감량 구간입니다. 부상 위험이 큰 고중량 대신 체온을 높여 감량과 콤비네이션 감각을 동시에 챙기세요.';
-        rec.lines = [
-          '감량 땀빼기 쉐도우 4R 3분',
-          '가벼운 줄넘기 20분',
-          '코어 복근 서킷 10분'
-        ];
-        rec.avoid = '⚠️ 피해야 할 훈련: 무리한 탈수 스파링, 고중량 하체 리프팅';
-      } else if (cnsResidual > cardioResidual + 14 || recentHeavyStrengthCount > 0 || recentSparringCount > 0) {
+        rec.avoid = '⚠️ 피해야 할 훈련: RPE 8 이상 스파링 및 고중량 리프팅';
+      } else if (cnsResidual > cardioResidual + 14 || highRpeCnsCount > 0) {
         rec.title = '심폐 지구력 & 노-임팩트 스피드 쉐도우 데이';
-        rec.desc = '근신경계 피로(CNS ' + cnsPct + '%)가 심폐 피로보다 높습니다. 타격 충격과 고중량을 줄이고 유산소·스피드 리듬을 끌어올리세요.';
+        rec.desc = '근신경계 피로(CNS ' + cnsPct + '%)가 심폐 피로보다 높습니다. 타격 충격과 고중량을 배제하고 RPE 6~7 유산소·스피드 리듬에 집중하세요.';
         rec.lines = [
-          '스피드 쉐도우 5R 3분',
-          '지속주 로드워크 6km 28:00',
-          '코어 플랭크 & 회전 드릴 12분'
+          '스피드 쉐도우 5R 3분 RPE 7',
+          '지속주 로드워크 6km 28:00 RPE 6',
+          '코어 플랭크 & 회전 드릴 12분 RPE 6'
         ];
         rec.avoid = '⚠️ 피해야 할 훈련: 데드리프트·스쿼트 등 고중량 스트렝스';
-      } else if (cardioResidual > cnsResidual + 12 || recentLongRunCount > 0) {
+      } else if (cardioResidual > cnsResidual + 12 || highRpeCardioCount > 0) {
         rec.title = '상체 스트렝스 & 정밀 콤비네이션 샌드백 데이';
-        rec.desc = '하체와 심폐 피로가 쌓여 있습니다. 러닝 볼륨을 줄이고 상체 스트렝스와 짧은 폭발적 라운드 훈련에 집중하기 좋은 날입니다.';
+        rec.desc = '하체와 심폐 대사 피로가 쌓여 있습니다. 러닝 볼륨을 줄이고 상체 스트렝스와 짧은 폭발적 라운드 훈련을 소화하세요.';
         rec.lines = [
-          '벤치프레스 80kg 4x5',
-          '펜들레이 로우 70kg 4x5',
-          '콤비네이션 샌드백 4R 3분'
+          '벤치프레스 80kg 4x5 RPE 8',
+          '펜들레이 로우 70kg 4x5 RPE 7',
+          '콤비네이션 샌드백 4R 3분 RPE 8'
         ];
         rec.avoid = '⚠️ 피해야 할 훈련: 10km 이상 장거리 로드워크, 고반복 줄넘기';
       } else {
-        rec.title = '고강도 파이트 캠프 피크 세션 (실전/인터벌)';
-        rec.desc = '회복도 ' + readiness + '%로 컨디션이 최상입니다. 오늘이 실전 스파링, 하드 샌드백, 고강도 인터벌 러닝을 소화할 적기입니다.';
+        rec.title = '고강도 파이트 캠프 피크 세션 (RPE 8~9 타겟)';
+        rec.desc = '회복도 ' + readiness + '%로 컨디션이 최상입니다. 오늘이 실전 스파링, 하드 샌드백, 고강도 인터벌을 몰아칠 적기입니다.';
         rec.lines = [
-          '1kg 덤벨 쉐도우 3R 3분',
-          '실전 스파링 4R 3분 휴식 60초',
-          '하드 샌드백 4R 3분',
-          '인터벌 로드워크 5km 21:00'
+          '1kg 덤벨 쉐도우 3R 3분 RPE 8',
+          '실전 스파링 4R 3분 휴식 60초 RPE 9',
+          '하드 샌드백 4R 3분 RPE 8',
+          '인터벌 로드워크 5km 21:00 RPE 9'
         ];
-        rec.avoid = '⚠️ 피해야 할 훈련: 저강도 릴렉스 훈련만 반복하며 컨디션 낭비하기';
+        rec.avoid = '⚠️ 피해야 할 훈련: 저강도(RPE 4~5) 훈련만 반복하며 최상 컨디션 낭비하기';
       }
 
       return rec;
@@ -1897,14 +2319,24 @@
 
     function renderCoachCard() {
       var rec = analyzeRecoveryAndRecommend(currentDate);
+      var todayStats = getTodaySummaryMetrics(currentDate);
       activeRecommendedLines = rec.lines.slice();
+
+      var ringCircle = document.getElementById('recoveryRingCircle');
+      var circumference = 2 * Math.PI * 35;
+      var offset = circumference * (1 - rec.readiness / 100);
+      ringCircle.style.strokeDasharray = circumference.toFixed(2);
+      ringCircle.style.strokeDashoffset = offset.toFixed(2);
+      ringCircle.style.stroke = rec.statusColor;
 
       var scoreEl = document.getElementById('readinessScore');
       var labelEl = document.getElementById('readinessLabel');
       scoreEl.textContent = rec.readiness + '%';
-      scoreEl.style.color = rec.statusColor;
       labelEl.textContent = rec.statusText;
       labelEl.style.color = rec.statusColor;
+
+      document.getElementById('todayLoadSummary').textContent =
+        todayStats.totalAu + ' AU · RPE ' + todayStats.avgRpe;
 
       document.getElementById('cnsPctLabel').textContent = rec.cnsPct + '%';
       document.getElementById('cnsFill').style.width = rec.cnsPct + '%';
@@ -1938,7 +2370,7 @@
     }
 
     // =========================================================
-    // 3. WEB AUDIO BOXING BELL & 30-SEC CLAPPER SYNTHESIZER
+    // [3] WEB AUDIO API: 코드로 복싱 라운드 벨 소리 합성
     // =========================================================
     var audioCtx = null;
     function getAudioCtx() {
@@ -2021,7 +2453,7 @@
     }
 
     // =========================================================
-    // 4. ROUND BELL TIMER LOGIC (3M WORK / 30S WARN / 1M REST)
+    // [4] 라운드 벨 타이머 (3분 운동 / 30초 전 알림 / 1분 휴식)
     // =========================================================
     var timer = {
       running: false,
@@ -2079,18 +2511,18 @@
       var pct = Math.max(0, Math.min(100, (timer.remainingSec / totalPhaseSec) * 100));
 
       if (!timer.running && !timer.startedOnce) {
-        pill.textContent = 'READY // 대기중';
+        pill.textContent = 'READY · 대기중';
       } else if (timer.phase === 'WORK') {
         if (cfg.warnSec > 0 && timer.remainingSec <= cfg.warnSec) {
           stage.classList.add('phase-warn');
-          pill.textContent = 'LAST ' + cfg.warnSec + 's // 마무리 스퍼트!';
+          pill.textContent = 'LAST ' + cfg.warnSec + 's · 마무리 스퍼트';
         } else {
           stage.classList.add('phase-work');
-          pill.textContent = timer.running ? 'FIGHT // 운동 진행중' : 'PAUSED // 일시정지';
+          pill.textContent = timer.running ? 'FIGHT · 운동 진행중' : 'PAUSED · 일시정지';
         }
       } else {
         stage.classList.add('phase-rest');
-        pill.textContent = timer.running ? 'REST // 휴식 시간 (1분)' : 'PAUSED // 휴식 일시정지';
+        pill.textContent = timer.running ? 'REST · 휴식 시간' : 'PAUSED · 휴식 일시정지';
       }
 
       roundLbl.textContent = 'ROUND ' + timer.currentRound + ' / ' + cfg.rounds;
@@ -2235,6 +2667,7 @@
       var workMin = Math.round(cfg.workSec / 60);
       var restSec = cfg.restSec;
       var name = (document.getElementById('timerDrillName').value || '라운드 훈련').trim();
+      var selectedRpe = parseInt(document.getElementById('timerRpeSelect').value, 10) || 8;
 
       var day = getDay(currentDate);
       day.items.push({
@@ -2243,6 +2676,7 @@
         rounds: roundsToLog,
         mins: workMin,
         rest: restSec,
+        rpe: selectedRpe,
         metric: roundsToLog + 'R × ' + workMin + ':00 (휴식 ' + restSec + '초)'
       });
 
@@ -2253,15 +2687,30 @@
 
       save();
       renderAll();
-      toast('+' + name + ' ' + roundsToLog + 'R 운동 기록에 추가됨!');
+      toast('+' + name + ' ' + roundsToLog + 'R (RPE ' + selectedRpe + ') 기록에 추가됨!');
     }
 
     // =========================================================
-    // 5. SMART TEXT PARSER & WORKOUT LOGGING
+    // [5] 한 줄 입력 텍스트 & RPE 자동 파서
     // =========================================================
+    function inferDefaultRpe(text) {
+      if (/스파링|인터벌|실전|하드|한계/.test(text)) return 9;
+      if (/덤벨|샌드백|데드|스쿼트|클린|벤치/.test(text)) return 8;
+      if (/회복|가벼운|스트레칭|조깅|zone\s*2/i.test(text)) return 4;
+      return 7;
+    }
+
     function parseLine(raw) {
       var text = raw.trim();
       if (!text) return null;
+
+      var parsedRpe = null;
+      var rpeMatch = text.match(/(?:^|\s)(?:RPE|rpe|@)\s*(10|[1-9])(?:\s|$)/);
+      if (rpeMatch) {
+        parsedRpe = parseInt(rpeMatch[1], 10);
+        text = text.replace(rpeMatch[0], ' ').trim();
+      }
+      var finalRpe = parsedRpe !== null ? parsedRpe : inferDefaultRpe(text);
 
       var rMatch = text.match(/^(.*?)\s+(\d+)\s*(?:R|r|라운드)(?:\s*(\d+)\s*분)?(?:\s*(?:휴식)?\s*(\d+)\s*초)?(.*)$/i);
       if (rMatch) {
@@ -2274,6 +2723,7 @@
           rounds: rounds,
           mins: mins,
           rest: rest,
+          rpe: finalRpe,
           metric: rounds + 'R × ' + mins + ':00 (휴식 ' + rest + '초)'
         };
       }
@@ -2287,6 +2737,7 @@
           name: wMatch[1].trim(),
           sets: sets,
           reps: reps,
+          rpe: finalRpe,
           metric: wMatch[2].replace(/\s+/g, '') + ' · ' + sets + '×' + reps
         };
       }
@@ -2300,6 +2751,7 @@
           name: sMatch[1].trim(),
           sets: s,
           reps: r,
+          rpe: finalRpe,
           metric: s + '세트 × ' + r + '회'
         };
       }
@@ -2310,6 +2762,7 @@
         return {
           cat: 'CARDIO',
           name: dMatch[1].trim() || '로드워크',
+          rpe: finalRpe,
           metric: extra ? dMatch[2] + ' · ' + extra : dMatch[2]
         };
       }
@@ -2321,6 +2774,7 @@
         return {
           cat: isCardio ? 'CARDIO' : 'DRILL',
           name: tMatch[1].trim(),
+          rpe: finalRpe,
           metric: m + '분'
         };
       }
@@ -2328,6 +2782,7 @@
       return {
         cat: 'DRILL',
         name: text,
+        rpe: finalRpe,
         metric: '완료'
       };
     }
@@ -2352,7 +2807,7 @@
       if (!presetText) input.value = '';
       save();
       renderAll();
-      toast('+' + item.name + ' 추가됨');
+      toast('+' + item.name + ' (RPE ' + item.rpe + ') 추가됨');
     }
 
     function toggleCustom() {
@@ -2362,6 +2817,7 @@
 
     function addCustom() {
       var cat = document.getElementById('custCat').value;
+      var rpe = parseInt(document.getElementById('custRpe').value, 10) || 7;
       var name = document.getElementById('custName').value.trim();
       var vol = document.getElementById('custVol').value.trim();
       var time = document.getElementById('custTime').value.trim();
@@ -2382,6 +2838,7 @@
         rounds: rounds,
         mins: 3,
         rest: 60,
+        rpe: rpe,
         metric: metric
       });
 
@@ -2390,7 +2847,7 @@
       document.getElementById('custTime').value = '';
       save();
       renderAll();
-      toast('+' + name + ' 추가됨');
+      toast('+' + name + ' (RPE ' + rpe + ') 추가됨');
     }
 
     function adjustItem(idx, delta) {
@@ -2408,6 +2865,16 @@
       renderAll();
     }
 
+    function adjustRpe(idx, delta) {
+      var day = getDay(currentDate);
+      var it = day.items[idx];
+      if (!it) return;
+      var cur = parseInt(it.rpe, 10) || 7;
+      it.rpe = Math.max(1, Math.min(10, cur + delta));
+      save();
+      renderAll();
+    }
+
     function deleteItem(idx) {
       var day = getDay(currentDate);
       day.items.splice(idx, 1);
@@ -2416,7 +2883,7 @@
     }
 
     // =========================================================
-    // 6. DATE, WEIGHT & DURATION CONTROLS
+    // [6] 날짜 및 총 훈련시간 조작 함수
     // =========================================================
     function onDateChange(val) {
       if (val) {
@@ -2456,64 +2923,38 @@
       renderCard();
     }
 
-    function updateWeight() {
-      var day = getDay(currentDate);
-      day.weight = document.getElementById('curWeight').value;
-      state.targetWeight = document.getElementById('tarWeight').value;
-      save();
-      renderWeightBadge();
-      renderCoachCard();
-      renderCard();
-    }
-
-    function renderWeightBadge() {
-      var cur = parseFloat(document.getElementById('curWeight').value);
-      var tar = parseFloat(document.getElementById('tarWeight').value);
-      var badge = document.getElementById('weightBadge');
-      if (!isNaN(cur) && !isNaN(tar)) {
-        var diff = (cur - tar).toFixed(1);
-        if (diff > 0) {
-          badge.textContent = '감량 -' + diff + 'kg 남음';
-          badge.style.color = '#ff4d5d';
-        } else {
-          badge.textContent = '계체 통과 (' + diff + 'kg)';
-          badge.style.color = '#ccff00';
-        }
-      } else if (!isNaN(cur)) {
-        badge.textContent = cur.toFixed(1) + ' kg';
-      } else {
-        badge.textContent = '체중 미입력';
-      }
-    }
-
     function loadSample() {
       var day = getDay(currentDate);
-      day.weight = '66.4';
       day.duration = '95';
-      state.targetWeight = '65.0';
       day.items = [
-        parseLine('1kg 덤벨 쉐도우 4R 3분'),
-        parseLine('샌드백 6R 3분'),
-        parseLine('스파링 3R 3분 휴식 60초'),
-        parseLine('로드워크 10km 43:20'),
-        parseLine('데드리프트 140kg 3x3')
+        parseLine('1kg 덤벨 쉐도우 4R 3분 RPE 8'),
+        parseLine('샌드백 6R 3분 RPE 8'),
+        parseLine('스파링 3R 3분 휴식 60초 RPE 9'),
+        parseLine('로드워크 10km 43:20 RPE 7'),
+        parseLine('데드리프트 140kg 3x3 RPE 8')
       ];
 
-      var yKey = dateOffsetStr(currentDate, -1);
-      if (!state.days[yKey] || state.days[yKey].items.length === 0) {
-        state.days[yKey] = {
-          weight: '66.8',
-          duration: '50',
-          items: [
-            parseLine('샌드백 5R 3분'),
-            parseLine('줄넘기 15분')
-          ]
-        };
+      var samples = [
+        { offset: -1, dur: '55', list: ['샌드백 5R 3분 RPE 8', '줄넘기 15분 RPE 6'] },
+        { offset: -2, dur: '40', list: ['회복 Zone 2 로드워크 5km RPE 4', '코어 드릴 15분 RPE 5'] },
+        { offset: -3, dur: '85', list: ['스파링 4R 3분 RPE 9', '미트 치기 4R 3분 RPE 8'] },
+        { offset: -4, dur: '65', list: ['스쿼트 120kg 5x4 RPE 8', '벤치프레스 85kg 5x4 RPE 7'] },
+        { offset: -6, dur: '75', list: ['로드워크 12km 52:00 RPE 7', '쉐도우 4R 3분 RPE 7'] }
+      ];
+
+      for (var s = 0; s < samples.length; s++) {
+        var k = dateOffsetStr(currentDate, samples[s].offset);
+        if (!state.days[k] || state.days[k].items.length === 0) {
+          state.days[k] = {
+            duration: samples[s].dur,
+            items: samples[s].list.map(parseLine)
+          };
+        }
       }
 
       save();
       renderAll();
-      toast('샘플 루틴이 입력되었습니다');
+      toast('샘플 루틴 및 7일 히스토리가 입력되었습니다');
     }
 
     function clearToday() {
@@ -2526,7 +2967,7 @@
     }
 
     // =========================================================
-    // 7. TABS & MAIN RENDER
+    // [7] 세그먼트 탭 전환 및 전체 화면 그리기(DOM 렌더링)
     // =========================================================
     function switchTab(tab) {
       document.getElementById('tabBtnLog').classList.toggle('active', tab === 'log');
@@ -2548,10 +2989,7 @@
     function renderAll() {
       document.getElementById('dateInput').value = currentDate;
       var day = getDay(currentDate);
-      document.getElementById('curWeight').value = day.weight || '';
-      document.getElementById('tarWeight').value = state.targetWeight || '';
       document.getElementById('kpiDurationInput').value = day.duration || '';
-      renderWeightBadge();
       renderCoachCard();
 
       var chipsEl = document.getElementById('presetChips');
@@ -2572,25 +3010,50 @@
       listEl.innerHTML = '';
 
       if (day.items.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center; padding:24px; color:#71717a; font-size:13px;">기록된 운동이 없습니다.<br>위 추천 루틴을 추가하거나 <b>샌드백 6R 3분</b>처럼 입력해 보세요.</div>';
+        listEl.innerHTML =
+          '<div style="text-align:center; padding:28px 16px; color:#71717a; font-size:13px; background:var(--bg-surface); border:1px solid var(--border-hairline); border-radius:16px;">' +
+          '기록된 운동이 없습니다.<br>위 추천 루틴을 추가하거나 <b style="color:#d4d4dc;">샌드백 6R 3분 RPE 8</b>처럼 입력해 보세요.' +
+          '</div>';
       }
 
       for (var j = 0; j < day.items.length; j++) {
         var it = day.items[j];
         if (it.cat === 'ROUND' && it.rounds) totalR += it.rounds;
 
+        var rpeMeta = getRpeMeta(it.rpe);
+        var itemAu = calcItemSessionLoad(it);
         var canStep = (it.cat === 'ROUND' && it.rounds) || (it.cat === 'STRENGTH' && it.sets);
+        var stepLabel = it.cat === 'ROUND' ? 'R' : 'SET';
+
         var div = document.createElement('div');
         div.className = 'item ' + it.cat;
         div.innerHTML =
-          '<div>' +
-            '<div class="item-title">' + esc(it.name) + '</div>' +
-            '<div class="item-sub">' + esc(it.metric) + '</div>' +
+          '<div class="item-main-row">' +
+            '<div>' +
+              '<div class="item-title-wrap">' +
+                '<span class="cat-dot"></span>' +
+                '<div class="item-title">' + esc(it.name) + '</div>' +
+              '</div>' +
+              '<div class="item-sub">' + esc(it.metric) + '</div>' +
+            '</div>' +
+            '<button type="button" class="del-icon-btn" onclick="deleteItem(' + j + ')" aria-label="삭제">✕</button>' +
           '</div>' +
-          '<div class="item-btns">' +
-            (canStep ? '<button type="button" class="sm-btn" onclick="adjustItem(' + j + ', -1)">-</button>' : '') +
-            (canStep ? '<button type="button" class="sm-btn" onclick="adjustItem(' + j + ', 1)">+</button>' : '') +
-            '<button type="button" class="sm-btn" onclick="deleteItem(' + j + ')">✕</button>' +
+          '<div class="item-controls-row">' +
+            '<span class="rpe-pill num-tabular ' + rpeMeta.cls + '">RPE ' + rpeMeta.val + ' · ' + rpeMeta.label + ' (' + itemAu + ' AU)</span>' +
+            '<div class="stepper-group">' +
+              (canStep
+                ? '<div class="capsule-stepper">' +
+                    '<button type="button" class="cap-btn" onclick="adjustItem(' + j + ', -1)">-</button>' +
+                    '<span>' + stepLabel + '</span>' +
+                    '<button type="button" class="cap-btn" onclick="adjustItem(' + j + ', 1)">+</button>' +
+                  '</div>'
+                : '') +
+              '<div class="capsule-stepper">' +
+                '<button type="button" class="cap-btn" onclick="adjustRpe(' + j + ', -1)">-</button>' +
+                '<span>RPE</span>' +
+                '<button type="button" class="cap-btn" onclick="adjustRpe(' + j + ', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
           '</div>';
         listEl.appendChild(div);
       }
@@ -2603,74 +3066,191 @@
     }
 
     // =========================================================
-    // 8. PHOTO OVERLAY & SNS CARD GENERATOR
+    // [8] HTML5 CANVAS 기반 스탠드얼론 포스터 & SNS 카드 스튜디오
     // =========================================================
-    function handlePhotoUpload(input) {
-      if (!input.files || !input.files[0]) return;
-      var file = input.files[0];
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          loadedPhoto = img;
-          document.getElementById('btnRemovePhoto').style.display = 'inline-block';
-          document.getElementById('dimControlRow').style.display = 'flex';
-          setCardMode('sticker');
-          toast('사진 불러오기 완료! 스티커 위치를 조절해보세요');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      input.value = '';
+    var FONT_SANS = '-apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif';
+    var FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+
+    function hexToRgba(hex, alpha) {
+      var clean = hex.replace('#', '');
+      var r = parseInt(clean.substring(0, 2), 16) || 255;
+      var g = parseInt(clean.substring(2, 4), 16) || 42;
+      var b = parseInt(clean.substring(4, 6), 16) || 60;
+      return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
     }
 
-    function removePhoto() {
-      loadedPhoto = null;
-      document.getElementById('btnRemovePhoto').style.display = 'none';
-      document.getElementById('dimControlRow').style.display = 'none';
-      renderCard();
-      toast('배경 사진이 제거되었습니다');
+    function isBrightAccent(hex) {
+      var h = hex.toLowerCase();
+      return h === '#ccff00' || h === '#00e5ff' || h === '#ffaa00' || h === '#ff9500';
     }
 
-    function setStickerPos(pos) {
-      stickerPos = pos;
-      document.getElementById('posTop').classList.toggle('active', pos === 'top');
-      document.getElementById('posMid').classList.toggle('active', pos === 'mid');
-      document.getElementById('posBtm').classList.toggle('active', pos === 'btm');
-      renderCard();
+    // 오프화이트 라이트 배경 위에서 고대비 가독성을 유지하는 포인트 컬러 변환
+    function getLightBgAccent(hex) {
+      var h = hex.toLowerCase();
+      if (h === '#ccff00') return '#4d7c0f';
+      if (h === '#00e5ff') return '#0369a1';
+      if (h === '#ffaa00' || h === '#ff9500') return '#c2410c';
+      if (h === '#a855f7') return '#7e22ce';
+      return '#dc2626';
     }
 
-    function updatePhotoDim(val) {
-      photoDim = parseFloat(val);
-      document.getElementById('dimValLabel').textContent = Math.round(photoDim * 100) + '%';
-      renderCard();
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      var radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
     }
 
-    function drawPhotoCover(ctx, img, targetW, targetH) {
-      var imgRatio = img.width / img.height;
-      var targetRatio = targetW / targetH;
-      var drawW, drawH, offsetX, offsetY;
+    // 다크 카드에 상단 빛 반사 하이라이트 테두리를 입혀 입체감 부여
+    function strokeGlassCard(ctx, x, y, w, h, r, topAlpha) {
+      drawRoundRect(ctx, x, y, w, h, r);
+      var grad = ctx.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, 'rgba(255, 255, 255, ' + (topAlpha || 0.18) + ')');
+      grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.07)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.03)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
 
-      if (imgRatio > targetRatio) {
-        drawH = targetH;
-        drawW = img.width * (targetH / img.height);
-        offsetX = (targetW - drawW) / 2;
-        offsetY = 0;
-      } else {
-        drawW = targetW;
-        drawH = img.height * (targetW / img.width);
-        offsetX = 0;
-        offsetY = (targetH - drawH) / 2;
+    function fitText(ctx, text, maxWidth) {
+      var str = String(text || '');
+      if (ctx.measureText(str).width <= maxWidth) return str;
+      while (str.length > 0 && ctx.measureText(str + '…').width > maxWidth) {
+        str = str.slice(0, -1);
       }
-      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      return str + '…';
+    }
+
+    function drawDotPattern(ctx, W, H, color) {
+      ctx.save();
+      ctx.fillStyle = color || 'rgba(255, 255, 255, 0.035)';
+      for (var x = 44; x < W; x += 34) {
+        for (var y = 44; y < H; y += 34) {
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Canvas 위에 원형 회복도 링을 그리는 함수 (다크/라이트 배경 모두 지원)
+    function drawCanvasRecoveryRing(ctx, cx, cy, radius, readiness, ringColor, subLabel, isLight) {
+      ctx.save();
+      var lineW = Math.max(8, Math.round(radius * 0.21));
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = lineW;
+      ctx.stroke();
+
+      var startAngle = -Math.PI / 2;
+      var endAngle = startAngle + Math.PI * 2 * (Math.max(0, Math.min(100, readiness)) / 100);
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, startAngle, endAngle);
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = lineW;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isLight ? '#111113' : '#ffffff';
+      ctx.font = '900 ' + Math.round(radius * 0.66) + 'px ' + FONT_SANS;
+      ctx.fillText(readiness + '%', cx, cy + Math.round(radius * 0.13));
+
+      ctx.fillStyle = ringColor;
+      ctx.font = 'bold ' + Math.max(13, Math.round(radius * 0.27)) + 'px ' + FONT_MONO;
+      ctx.fillText(subLabel || 'READY', cx, cy + Math.round(radius * 0.52));
+      ctx.restore();
+    }
+
+    // 7일 훈련 부하(AU) 미니 바 차트 그리기
+    function drawSevenDayBars(ctx, x, y, w, h, history, accentCol, isLight) {
+      ctx.save();
+      var maxAu = 120;
+      for (var i = 0; i < history.length; i++) {
+        if (history[i].au > maxAu) maxAu = history[i].au;
+      }
+
+      var count = history.length;
+      var gap = 10;
+      var barW = (w - gap * (count - 1)) / count;
+      var chartH = h - 24;
+
+      for (var j = 0; j < count; j++) {
+        var item = history[j];
+        var bx = x + j * (barW + gap);
+        var ratio = item.au > 0 ? Math.max(0.14, item.au / maxAu) : 0.08;
+        var bh = Math.round(chartH * ratio);
+        var by = y + chartH - bh;
+
+        drawRoundRect(ctx, bx, by, barW, bh, 5);
+        if (item.isToday) {
+          ctx.fillStyle = accentCol;
+        } else if (item.au > 0) {
+          ctx.fillStyle = isLight ? 'rgba(17, 17, 19, 0.26)' : 'rgba(255, 255, 255, 0.24)';
+        } else {
+          ctx.fillStyle = isLight ? 'rgba(17, 17, 19, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+        }
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = item.isToday
+          ? accentCol
+          : isLight
+          ? 'rgba(17, 17, 19, 0.5)'
+          : '#71717a';
+        ctx.font = 'bold 14px ' + FONT_MONO;
+        ctx.fillText(item.dow, bx + barW / 2, y + h - 3);
+      }
+      ctx.restore();
+    }
+
+    function getCategoryColor(cat, isLight) {
+      if (isLight) {
+        if (cat === 'CARDIO') return '#0284c7';
+        if (cat === 'STRENGTH') return '#4d7c0f';
+        if (cat === 'DRILL') return '#7e22ce';
+        return '#dc2626';
+      }
+      if (cat === 'CARDIO') return '#00e5ff';
+      if (cat === 'STRENGTH') return '#ccff00';
+      if (cat === 'DRILL') return '#a855f7';
+      return '#ff2a3c';
+    }
+
+    function getDayOfWeekLabel(dateStr) {
+      var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      var d = new Date(dateStr + 'T00:00:00');
+      return isNaN(d.getTime()) ? '' : days[d.getDay()];
+    }
+
+    function setCardRatio(ratio) {
+      cardRatio = ratio;
+      document.getElementById('ratio916').classList.toggle('active', ratio === '9:16');
+      document.getElementById('ratio45').classList.toggle('active', ratio === '4:5');
+
+      var box = document.getElementById('cardPreviewBox');
+      box.classList.toggle('ratio-4-5', ratio === '4:5');
+      renderCard();
     }
 
     function setCardMode(mode) {
       cardMode = mode;
-      document.getElementById('modeSticker').classList.toggle('active', mode === 'sticker');
-      document.getElementById('modePoster').classList.toggle('active', mode === 'poster');
-      document.getElementById('modeWeighin').classList.toggle('active', mode === 'weighin');
-      document.getElementById('overlayAdjustBox').style.display = mode === 'sticker' ? 'flex' : 'none';
+      document.getElementById('modeBento').classList.toggle('active', mode === 'bento');
+      document.getElementById('modeEditorial').classList.toggle('active', mode === 'editorial');
+      document.getElementById('modeAura').classList.toggle('active', mode === 'aura');
+      document.getElementById('modeTicket').classList.toggle('active', mode === 'ticket');
+      document.getElementById('modePhoto').classList.toggle('active', mode === 'photo');
+
+      document.getElementById('photoControlsPanel').style.display = mode === 'photo' ? 'flex' : 'none';
       renderCard();
     }
 
@@ -2682,194 +3262,987 @@
       renderCard();
     }
 
+    function setStickerPos(pos) {
+      stickerPos = pos;
+      document.getElementById('posTop').classList.toggle('active', pos === 'top');
+      document.getElementById('posMid').classList.toggle('active', pos === 'mid');
+      document.getElementById('posBtm').classList.toggle('active', pos === 'btm');
+      renderCard();
+    }
+
+    function updateVignette(val) {
+      vignetteStrength = parseFloat(val);
+      document.getElementById('vignetteValLabel').textContent = Math.round(vignetteStrength * 100) + '%';
+      renderCard();
+    }
+
+    function updatePhotoY(val) {
+      photoOffsetY = parseFloat(val);
+      var pct = Math.round(photoOffsetY * 100);
+      document.getElementById('photoYLabel').textContent = (pct > 0 ? '+' : '') + pct + '%';
+      renderCard();
+    }
+
+    function updatePhotoZoom(val) {
+      photoZoom = parseFloat(val);
+      document.getElementById('photoZoomLabel').textContent = Math.round(photoZoom * 100) + '%';
+      renderCard();
+    }
+
+    function handlePhotoUpload(input) {
+      if (!input.files || !input.files[0]) return;
+      var file = input.files[0];
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          loadedPhoto = img;
+          photoOffsetY = 0;
+          photoZoom = 1.0;
+          document.getElementById('photoYSlider').value = '0';
+          document.getElementById('photoZoomSlider').value = '1';
+          document.getElementById('photoYLabel').textContent = '0%';
+          document.getElementById('photoZoomLabel').textContent = '100%';
+          document.getElementById('btnRemovePhoto').style.display = 'inline-block';
+          document.getElementById('photoFramingGroup').style.display = 'flex';
+          setCardMode('photo');
+          toast('사진 불러오기 완료!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function removePhoto() {
+      loadedPhoto = null;
+      document.getElementById('btnRemovePhoto').style.display = 'none';
+      document.getElementById('photoFramingGroup').style.display = 'none';
+      renderCard();
+      toast('배경 사진이 제거되었습니다');
+    }
+
+    function drawPhotoFramed(ctx, img, targetW, targetH) {
+      var imgRatio = img.width / img.height;
+      var targetRatio = targetW / targetH;
+      var effectiveZoom = Math.max(photoZoom, 1 + Math.abs(photoOffsetY) * 0.45);
+      var drawW, drawH;
+
+      if (imgRatio > targetRatio) {
+        drawH = targetH * effectiveZoom;
+        drawW = img.width * (drawH / img.height);
+      } else {
+        drawW = targetW * effectiveZoom;
+        drawH = img.height * (drawW / img.width);
+      }
+
+      var offsetX = (targetW - drawW) / 2;
+      var offsetY = (targetH - drawH) / 2 + photoOffsetY * (targetH * 0.35);
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    }
+
+    function drawDirectionalVignette(ctx, W, H, pos, alpha) {
+      if (alpha <= 0) return;
+      var grad;
+      if (pos === 'top') {
+        grad = ctx.createLinearGradient(0, 0, 0, H * 0.65);
+        grad.addColorStop(0, 'rgba(9, 9, 12, ' + alpha + ')');
+        grad.addColorStop(0.65, 'rgba(9, 9, 12, ' + (alpha * 0.45).toFixed(2) + ')');
+        grad.addColorStop(1, 'rgba(9, 9, 12, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      } else if (pos === 'mid') {
+        grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, 'rgba(9, 9, 12, ' + (alpha * 0.25).toFixed(2) + ')');
+        grad.addColorStop(0.5, 'rgba(9, 9, 12, ' + alpha + ')');
+        grad.addColorStop(1, 'rgba(9, 9, 12, ' + (alpha * 0.25).toFixed(2) + ')');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        grad = ctx.createLinearGradient(0, H * 0.32, 0, H);
+        grad.addColorStop(0, 'rgba(9, 9, 12, 0)');
+        grad.addColorStop(0.42, 'rgba(9, 9, 12, ' + (alpha * 0.45).toFixed(2) + ')');
+        grad.addColorStop(1, 'rgba(9, 9, 12, ' + alpha + ')');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
     function renderCard() {
       var canvas = document.getElementById('hiddenCanvas');
       var ctx = canvas.getContext('2d');
+
       var W = 1080;
-      var H = 1920;
+      var H = cardRatio === '4:5' ? 1350 : 1920;
+      var isFeed = cardRatio === '4:5';
+      canvas.width = W;
+      canvas.height = H;
       ctx.clearRect(0, 0, W, H);
 
       var day = getDay(currentDate);
-      var title = (document.getElementById('cardTitle').value || 'FIGHT CAMP').toUpperCase();
-      var totalR = 0;
-      for (var i = 0; i < day.items.length; i++) {
-        if (day.items[i].cat === 'ROUND' && day.items[i].rounds) totalR += day.items[i].rounds;
-      }
+      var title = (document.getElementById('cardTitle').value || 'FIGHT CAMP // SESSION').toUpperCase();
+      var noteText = (document.getElementById('cardNote').value || '').trim();
+      var stats = getTodaySummaryMetrics(currentDate);
+      var rec = analyzeRecoveryAndRecommend(currentDate);
+      var history7 = getSevenDayLoadHistory(currentDate);
       var durText = day.duration ? day.duration + 'M' : '--M';
-      var wText = day.weight ? parseFloat(day.weight).toFixed(1) + ' KG' : '--.- KG';
+      var dow = getDayOfWeekLabel(currentDate);
 
-      if (cardMode === 'sticker') {
-        if (loadedPhoto) {
-          drawPhotoCover(ctx, loadedPhoto, W, H);
-          if (photoDim > 0) {
-            ctx.fillStyle = 'rgba(0, 0, 0, ' + photoDim + ')';
-            ctx.fillRect(0, 0, W, H);
+      // =======================================================
+      // [스타일 1] BENTO 다크 (모듈형 대시보드 + 7일 트렌드 + 적응형 리스트)
+      // =======================================================
+      if (cardMode === 'bento') {
+        ctx.fillStyle = '#08080b';
+        ctx.fillRect(0, 0, W, H);
+
+        var topGlow = ctx.createRadialGradient(W * 0.85, 110, 20, W * 0.85, 110, 720);
+        topGlow.addColorStop(0, hexToRgba(cardColor, 0.24));
+        topGlow.addColorStop(1, 'rgba(8, 8, 11, 0)');
+        ctx.fillStyle = topGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        var btmGlow = ctx.createRadialGradient(W * 0.15, H - 140, 20, W * 0.15, H - 140, 620);
+        btmGlow.addColorStop(0, hexToRgba(cardColor, 0.1));
+        btmGlow.addColorStop(1, 'rgba(8, 8, 11, 0)');
+        ctx.fillStyle = btmGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        drawDotPattern(ctx, W, H, 'rgba(255, 255, 255, 0.035)');
+
+        var pad = 64;
+        var innerW = W - pad * 2; // 952px
+
+        // 1) 상단 헤더
+        drawRoundRect(ctx, pad, 64, 132, 36, 9);
+        ctx.fillStyle = cardColor;
+        ctx.fill();
+
+        ctx.fillStyle = isBrightAccent(cardColor) ? '#09090b' : '#ffffff';
+        ctx.font = '900 18px ' + FONT_MONO;
+        ctx.textAlign = 'center';
+        ctx.fillText('FIGHT LOG', pad + 66, 88);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = 'bold 22px ' + FONT_MONO;
+        ctx.textAlign = 'right';
+        ctx.fillText(currentDate + (dow ? ' · ' + dow : ''), W - pad, 90);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 46px ' + FONT_SANS;
+        ctx.fillText(fitText(ctx, title, innerW), pad, 160);
+
+        // 2) Hero 벤토 2단 분할 (좌: 회복도 링 & 피로 바 / 우: 핵심 KPI)
+        var heroY = 190;
+        var heroH = 304;
+        var leftW = 464;
+        var rightW = innerW - leftW - 20;
+        var rightX = pad + leftW + 20;
+
+        drawRoundRect(ctx, pad, heroY, leftW, heroH, 28);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, pad, heroY, leftW, heroH, 28, 0.18);
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('READINESS & FATIGUE', pad + 28, heroY + 42);
+
+        drawCanvasRecoveryRing(ctx, pad + 110, heroY + 174, 65, rec.readiness, rec.statusColor, rec.statusText, false);
+
+        var barX = pad + 212;
+        var barW = leftW - 240;
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('CNS ' + rec.cnsPct + '%', barX, heroY + 122);
+        drawRoundRect(ctx, barX, heroY + 134, barW, 10, 5);
+        ctx.fillStyle = '#20202a';
+        ctx.fill();
+        drawRoundRect(ctx, barX, heroY + 134, Math.max(8, barW * (rec.cnsPct / 100)), 10, 5);
+        ctx.fillStyle = '#ff2a3c';
+        ctx.fill();
+
+        ctx.fillStyle = '#a1a1aa';
+        ctx.fillText('CARDIO ' + rec.cardioPct + '%', barX, heroY + 198);
+        drawRoundRect(ctx, barX, heroY + 210, barW, 10, 5);
+        ctx.fillStyle = '#20202a';
+        ctx.fill();
+        drawRoundRect(ctx, barX, heroY + 210, Math.max(8, barW * (rec.cardioPct / 100)), 10, 5);
+        ctx.fillStyle = '#00e5ff';
+        ctx.fill();
+
+        // 우측 상단: TOTAL ROUNDS
+        var topBoxH = 144;
+        drawRoundRect(ctx, rightX, heroY, rightW, topBoxH, 26);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        ctx.strokeStyle = hexToRgba(cardColor, 0.42);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('TOTAL ROUNDS', rightX + 26, heroY + 40);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 66px ' + FONT_SANS;
+        ctx.fillText(stats.totalR + ' R', rightX + 26, heroY + 114);
+
+        drawRoundRect(ctx, rightX + rightW - 150, heroY + 22, 124, 34, 10);
+        ctx.fillStyle = hexToRgba(cardColor, 0.16);
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = cardColor;
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('RPE ' + stats.avgRpe, rightX + rightW - 88, heroY + 45);
+        ctx.textAlign = 'left';
+
+        // 우측 하단 2분할: TIME & WORKLOAD
+        var subY = heroY + topBoxH + 16;
+        var subH = heroH - topBoxH - 16;
+        var halfW = (rightW - 16) / 2;
+
+        drawRoundRect(ctx, rightX, subY, halfW, subH, 24);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, rightX, subY, halfW, subH, 24, 0.16);
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('TIME', rightX + 24, subY + 38);
+        ctx.fillStyle = cardColor;
+        ctx.font = '900 46px ' + FONT_SANS;
+        ctx.fillText(durText, rightX + 24, subY + 108);
+
+        var sub2X = rightX + halfW + 16;
+        drawRoundRect(ctx, sub2X, subY, halfW, subH, 24);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, sub2X, subY, halfW, subH, 24, 0.16);
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('LOAD', sub2X + 24, subY + 38);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 42px ' + FONT_SANS;
+        ctx.fillText(stats.totalAu + ' AU', sub2X + 24, subY + 108);
+
+        // 3) 7일 부하 트렌드 + 오늘 세션 강도 스펙트럼 (2분할 벤토 행)
+        var midY = heroY + heroH + 20;
+        var midH = 152;
+        var trendW = 500;
+        var specW = innerW - trendW - 20;
+        var specX = pad + trendW + 20;
+
+        drawRoundRect(ctx, pad, midY, trendW, midH, 24);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, pad, midY, trendW, midH, 24, 0.15);
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 17px ' + FONT_MONO;
+        ctx.fillText('7-DAY LOAD TREND', pad + 26, midY + 36);
+        drawSevenDayBars(ctx, pad + 26, midY + 50, trendW - 52, 84, history7, cardColor, false);
+
+        drawRoundRect(ctx, specX, midY, specW, midH, 24);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, specX, midY, specW, midH, 24, 0.15);
+
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 17px ' + FONT_MONO;
+        ctx.fillText('INTENSITY SPECTRUM', specX + 24, midY + 36);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 28px ' + FONT_SANS;
+        ctx.fillText(stats.count + ' BLOCKS', specX + 24, midY + 84);
+
+        var segTrackX = specX + 24;
+        var segTrackW = specW - 48;
+        var segTrackY = midY + 108;
+        drawRoundRect(ctx, segTrackX, segTrackY, segTrackW, 14, 7);
+        ctx.fillStyle = '#20202a';
+        ctx.fill();
+
+        if (day.items.length > 0) {
+          var totalLoadSum = Math.max(1, stats.totalAu);
+          var curX = segTrackX;
+          for (var s = 0; s < day.items.length; s++) {
+            var sLoad = Math.max(10, calcItemSessionLoad(day.items[s]));
+            var segW = Math.max(14, (segTrackW - (day.items.length - 1) * 5) * (sLoad / totalLoadSum));
+            if (curX + segW > segTrackX + segTrackW) segW = segTrackX + segTrackW - curX;
+            if (segW > 2) {
+              drawRoundRect(ctx, curX, segTrackY, segW, 14, 6);
+              ctx.fillStyle = getRpeMeta(day.items[s].rpe).color;
+              ctx.fill();
+              curX += segW + 5;
+            }
           }
         }
 
-        var darkInk = cardColor === '#111111';
-        var mainInk = darkInk ? '#111111' : '#ffffff';
-        var accentInk = darkInk ? '#111111' : cardColor;
+        // 4) 하단 운동 블록 메인 벤토 (종목 수에 따라 행 높이가 유동적으로 확장되어 빈 여백 제거)
+        var listBoxY = midY + midH + 20;
+        var footerReserve = 78;
+        var maxListBoxH = H - listBoxY - footerReserve;
 
-        var baseY = 250;
-        if (stickerPos === 'mid') baseY = 610;
-        if (stickerPos === 'btm') baseY = 960;
+        var maxRows = isFeed ? 4 : 8;
+        var showItems = day.items.slice(0, maxRows);
+        var noteExtraH = noteText ? 76 : 0;
 
-        ctx.save();
-        ctx.shadowColor = darkInk ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.85)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = 4;
+        if (showItems.length === 0) {
+          drawRoundRect(ctx, pad, listBoxY, innerW, maxListBoxH, 28);
+          ctx.fillStyle = '#121218';
+          ctx.fill();
+          strokeGlassCard(ctx, pad, listBoxY, innerW, maxListBoxH, 28, 0.14);
 
-        ctx.fillStyle = accentInk;
-        ctx.font = 'bold 34px monospace';
-        ctx.fillText('● ' + title, 90, baseY);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#71717a';
+          ctx.font = 'bold 28px ' + FONT_SANS;
+          ctx.fillText('기록된 운동 블록이 없습니다.', W / 2, listBoxY + maxListBoxH / 2);
+          ctx.textAlign = 'left';
+        } else {
+          var availForRows = maxListBoxH - 44 - noteExtraH;
+          var rowStep = Math.min(164, Math.max(104, Math.floor(availForRows / showItems.length)));
+          var actualListH = Math.min(maxListBoxH, showItems.length * rowStep + 40 + noteExtraH);
 
+          drawRoundRect(ctx, pad, listBoxY, innerW, actualListH, 28);
+          ctx.fillStyle = '#121218';
+          ctx.fill();
+          strokeGlassCard(ctx, pad, listBoxY, innerW, actualListH, 28, 0.16);
+
+          var startY = listBoxY + Math.round(rowStep * 0.46) + 12;
+          for (var idx = 0; idx < showItems.length; idx++) {
+            var item = showItems[idx];
+            var ry = startY + idx * rowStep;
+            var rMeta = getRpeMeta(item.rpe);
+            var itemAu = calcItemSessionLoad(item);
+
+            // 좌측 카테고리 컬러 바
+            drawRoundRect(ctx, pad + 28, ry - 26, 7, 58, 4);
+            ctx.fillStyle = getCategoryColor(item.cat, false);
+            ctx.fill();
+
+            // 종목명
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 32px ' + FONT_SANS;
+            ctx.fillText(fitText(ctx, item.name, innerW - 250), pad + 52, ry + 2);
+
+            // 상세 볼륨/거리/시간
+            ctx.fillStyle = '#8e8e9a';
+            ctx.font = '600 23px ' + FONT_MONO;
+            ctx.fillText(fitText(ctx, item.metric, innerW - 250), pad + 52, ry + 37);
+
+            // 우측 RPE 알약 배지 + AU
+            var pillW = 136;
+            var pillX = W - pad - 28 - pillW;
+            drawRoundRect(ctx, pillX, ry - 25, pillW, 34, 10);
+            ctx.fillStyle = hexToRgba(rMeta.color, 0.15);
+            ctx.fill();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = rMeta.color;
+            ctx.font = 'bold 20px ' + FONT_MONO;
+            ctx.fillText('RPE ' + rMeta.val, pillX + pillW / 2, ry - 2);
+
+            ctx.fillStyle = '#71717a';
+            ctx.font = 'bold 19px ' + FONT_MONO;
+            ctx.fillText(itemAu + ' AU', pillX + pillW / 2, ry + 35);
+            ctx.textAlign = 'left';
+
+            if (idx < showItems.length - 1) {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.055)';
+              ctx.fillRect(pad + 28, ry + Math.round(rowStep * 0.56), innerW - 56, 2);
+            }
+          }
+
+          if (noteText) {
+            var noteY = listBoxY + actualListH - 64;
+            drawRoundRect(ctx, pad + 24, noteY, innerW - 48, 46, 12);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            ctx.fill();
+            ctx.fillStyle = '#d4d4dc';
+            ctx.font = '600 22px ' + FONT_SANS;
+            ctx.fillText('“ ' + fitText(ctx, noteText, innerW - 96) + ' ”', pad + 42, noteY + 30);
+          }
+        }
+
+        // 5) 최하단 푸터
+        ctx.fillStyle = '#5c5c68';
+        ctx.font = 'bold 19px ' + FONT_MONO;
+        ctx.fillText('FIGHT LOG // PERFORMANCE DASHBOARD', pad, H - 34);
         ctx.textAlign = 'right';
-        ctx.fillStyle = mainInk;
-        ctx.fillText(currentDate, W - 90, baseY);
+        ctx.fillText('SESSION-RPE TELEMETRY', W - pad, H - 34);
         ctx.textAlign = 'left';
 
-        ctx.fillRect(90, baseY + 35, W - 180, 4);
+      // =======================================================
+      // [스타일 2] EDITORIAL (오프화이트 Swiss/Nike 매거진 포스터)
+      // =======================================================
+      } else if (cardMode === 'editorial') {
+        var edAccent = getLightBgAccent(cardColor);
+        ctx.fillStyle = '#f4f3ef';
+        ctx.fillRect(0, 0, W, H);
+        drawDotPattern(ctx, W, H, 'rgba(17, 17, 19, 0.04)');
 
-        ctx.font = '900 116px Impact, sans-serif';
-        ctx.fillStyle = mainInk;
-        ctx.fillText(totalR + 'R', 90, baseY + 165);
-        ctx.fillStyle = accentInk;
-        ctx.fillText(durText, 390, baseY + 165);
+        var ePad = 68;
+        var eW = W - ePad * 2; // 944px
 
-        if (day.weight) {
-          ctx.textAlign = 'right';
-          ctx.fillStyle = mainInk;
-          ctx.font = '900 84px Impact, sans-serif';
-          ctx.fillText(wText, W - 90, baseY + 165);
-          ctx.textAlign = 'left';
+        // 외곽 에디토리얼 프레임 라인
+        ctx.strokeStyle = 'rgba(17, 17, 19, 0.14)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        // 상단 매거진 마스트헤드
+        ctx.fillStyle = edAccent;
+        ctx.font = '900 21px ' + FONT_MONO;
+        ctx.fillText('FIGHT LOG  //  TRAINING REPORT', ePad, 96);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#52525b';
+        ctx.font = 'bold 21px ' + FONT_MONO;
+        ctx.fillText(currentDate + (dow ? ' · ' + dow : ''), W - ePad, 96);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#111113';
+        ctx.font = '900 54px ' + FONT_SANS;
+        ctx.fillText(fitText(ctx, title, eW), ePad, 166);
+
+        // 굵은 액센트 구분선
+        ctx.fillStyle = '#111113';
+        ctx.fillRect(ePad, 192, eW, 4);
+        ctx.fillStyle = edAccent;
+        ctx.fillRect(ePad, 192, 180, 4);
+
+        // 에디토리얼 지표 그리드 (좌: 대형 수치 2x2 / 우: 회복도 링 & 7일 차트)
+        var gridY = 224;
+        var gridH = 310;
+        var leftColW = 540;
+
+        // 좌측 2x2 타이포그래피 지표
+        var kpisEd = [
+          { label: 'TOTAL ROUNDS', val: stats.totalR + ' R', col: '#111113' },
+          { label: 'DURATION', val: durText, col: edAccent },
+          { label: 'WORKLOAD', val: stats.totalAu + ' AU', col: '#111113' },
+          { label: 'AVG INTENSITY', val: 'RPE ' + stats.avgRpe, col: '#111113' }
+        ];
+
+        for (var ke = 0; ke < 4; ke++) {
+          var colIdx = ke % 2;
+          var rowIdx = Math.floor(ke / 2);
+          var kx = ePad + colIdx * (leftColW / 2);
+          var ky = gridY + rowIdx * 155;
+
+          ctx.fillStyle = '#71717a';
+          ctx.font = 'bold 18px ' + FONT_MONO;
+          ctx.fillText(kpisEd[ke].label, kx, ky + 32);
+
+          ctx.fillStyle = kpisEd[ke].col;
+          ctx.font = '900 54px ' + FONT_SANS;
+          ctx.fillText(kpisEd[ke].val, kx, ky + 102);
         }
 
-        ctx.font = 'bold 26px monospace';
-        ctx.fillStyle = mainInk;
-        ctx.fillText('ROUNDS', 90, baseY + 210);
-        ctx.fillText('WORKOUT TIME', 390, baseY + 210);
-        ctx.fillRect(90, baseY + 245, W - 180, 3);
+        // 수직 헤어라인 구분선
+        ctx.fillStyle = 'rgba(17, 17, 19, 0.14)';
+        ctx.fillRect(ePad + leftColW, gridY + 10, 2, gridH - 20);
 
-        var y = baseY + 320;
-        for (var k = 0; k < Math.min(8, day.items.length); k++) {
-          var it = day.items[k];
-          ctx.fillStyle = accentInk;
-          ctx.font = 'bold 28px monospace';
-          ctx.fillText('[' + it.cat + ']', 90, y);
+        // 우측 컬럼: 회복도 링 + 7일 미니 그래프
+        var rightColX = ePad + leftColW + 32;
+        var rightColW = eW - leftColW - 32;
 
-          ctx.fillStyle = mainInk;
-          ctx.font = 'bold 40px sans-serif';
-          ctx.fillText(it.name.slice(0, 14), 260, y);
+        drawCanvasRecoveryRing(
+          ctx,
+          rightColX + rightColW / 2,
+          gridY + 86,
+          62,
+          rec.readiness,
+          rec.statusDarkColor,
+          rec.statusText,
+          true
+        );
 
-          ctx.textAlign = 'right';
-          ctx.font = 'bold 32px monospace';
-          ctx.fillText(it.metric, W - 90, y);
+        ctx.fillStyle = '#71717a';
+        ctx.font = 'bold 16px ' + FONT_MONO;
+        ctx.fillText('7-DAY LOAD', rightColX, gridY + 196);
+        drawSevenDayBars(ctx, rightColX, gridY + 206, rightColW, 84, history7, edAccent, true);
+
+        // 중단 구분선 & 섹션 타이틀
+        var secY = gridY + gridH + 18;
+        ctx.fillStyle = 'rgba(17, 17, 19, 0.16)';
+        ctx.fillRect(ePad, secY, eW, 2);
+
+        ctx.fillStyle = '#111113';
+        ctx.font = '900 21px ' + FONT_MONO;
+        ctx.fillText('SESSION INDEX  (' + stats.count + ' BLOCKS)', ePad, secY + 42);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#52525b';
+        ctx.font = 'bold 19px ' + FONT_MONO;
+        ctx.fillText('CNS ' + rec.cnsPct + '%  ·  CARDIO ' + rec.cardioPct + '%', W - ePad, secY + 42);
+        ctx.textAlign = 'left';
+
+        // 하단 종목 인덱스 리스트 (유동 행 높이)
+        var edListY = secY + 72;
+        var edAvailH = H - edListY - 104 - (noteText ? 84 : 0);
+        var eMax = isFeed ? 4 : 8;
+        var eItems = day.items.slice(0, eMax);
+
+        if (eItems.length === 0) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#71717a';
+          ctx.font = 'bold 28px ' + FONT_SANS;
+          ctx.fillText('기록된 운동 블록이 없습니다.', W / 2, edListY + edAvailH / 2);
           ctx.textAlign = 'left';
-          y += 74;
+        } else {
+          var eStep = Math.min(165, Math.max(106, Math.floor(edAvailH / eItems.length)));
+          for (var ei = 0; ei < eItems.length; ei++) {
+            var eit = eItems[ei];
+            var ey = edListY + Math.round(eStep * 0.42) + ei * eStep;
+            var eRpe = getRpeMeta(eit.rpe);
+
+            // 인덱스 번호
+            ctx.fillStyle = edAccent;
+            ctx.font = '900 24px ' + FONT_MONO;
+            ctx.fillText('0' + (ei + 1), ePad, ey);
+
+            // 종목명
+            ctx.fillStyle = '#111113';
+            ctx.font = '900 33px ' + FONT_SANS;
+            ctx.fillText(fitText(ctx, eit.name, eW - 260), ePad + 58, ey);
+
+            // 상세 수치
+            ctx.fillStyle = '#52525b';
+            ctx.font = '600 23px ' + FONT_MONO;
+            ctx.fillText(fitText(ctx, eit.metric, eW - 260), ePad + 58, ey + 36);
+
+            // 우측 RPE 태그 + AU
+            var tagW = 132;
+            var tagX = W - ePad - tagW;
+            drawRoundRect(ctx, tagX, ey - 25, tagW, 34, 8);
+            ctx.fillStyle = 'rgba(17, 17, 19, 0.06)';
+            ctx.fill();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = eRpe.darkColor;
+            ctx.font = '900 20px ' + FONT_MONO;
+            ctx.fillText('RPE ' + eRpe.val, tagX + tagW / 2, ey - 2);
+
+            ctx.fillStyle = '#71717a';
+            ctx.font = 'bold 19px ' + FONT_MONO;
+            ctx.fillText(calcItemSessionLoad(eit) + ' AU', tagX + tagW / 2, ey + 34);
+            ctx.textAlign = 'left';
+
+            if (ei < eItems.length - 1) {
+              ctx.fillStyle = 'rgba(17, 17, 19, 0.1)';
+              ctx.fillRect(ePad, ey + Math.round(eStep * 0.56), eW, 1.5);
+            }
+          }
         }
-        ctx.restore();
-      } else if (cardMode === 'poster') {
-        var acc = cardColor === '#111111' ? '#ff2a3c' : cardColor;
-        ctx.fillStyle = '#0a0a0d';
+
+        if (noteText) {
+          var edNoteY = H - 156;
+          ctx.fillStyle = 'rgba(17, 17, 19, 0.05)';
+          drawRoundRect(ctx, ePad, edNoteY, eW, 52, 10);
+          ctx.fill();
+          ctx.fillStyle = '#27272a';
+          ctx.font = 'bold 22px ' + FONT_SANS;
+          ctx.fillText('NOTE // ' + fitText(ctx, noteText, eW - 140), ePad + 20, edNoteY + 34);
+        }
+
+        // 하단 에디토리얼 콜로폰
+        ctx.fillStyle = 'rgba(17, 17, 19, 0.16)';
+        ctx.fillRect(ePad, H - 84, eW, 2);
+        ctx.fillStyle = '#52525b';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('FIGHT CAMP ARCHIVE', ePad, H - 56);
+        ctx.textAlign = 'right';
+        ctx.fillText('VERIFIED SESSION TELEMETRY', W - ePad, H - 56);
+        ctx.textAlign = 'left';
+
+      // =======================================================
+      // [스타일 3] NEON AURA (Whoop / NRC 스타일 메쉬 광원 글래스)
+      // =======================================================
+      } else if (cardMode === 'aura') {
+        ctx.fillStyle = '#060609';
         ctx.fillRect(0, 0, W, H);
 
-        ctx.fillStyle = acc;
-        ctx.fillRect(80, 100, W - 160, 14);
+        var aura1 = ctx.createRadialGradient(W * 0.5, H * 0.22, 30, W * 0.5, H * 0.22, 660);
+        aura1.addColorStop(0, hexToRgba(cardColor, 0.38));
+        aura1.addColorStop(0.55, hexToRgba(cardColor, 0.09));
+        aura1.addColorStop(1, 'rgba(6, 6, 9, 0)');
+        ctx.fillStyle = aura1;
+        ctx.fillRect(0, 0, W, H);
 
-        ctx.font = 'bold 32px monospace';
-        ctx.fillText(title + '  |  ' + currentDate, 80, 175);
+        var aura2 = ctx.createRadialGradient(W * 0.8, H * 0.84, 20, W * 0.8, H * 0.84, 580);
+        aura2.addColorStop(0, hexToRgba(rec.statusColor, 0.16));
+        aura2.addColorStop(1, 'rgba(6, 6, 9, 0)');
+        ctx.fillStyle = aura2;
+        ctx.fillRect(0, 0, W, H);
+
+        // 상단 센터 타이포그래피
+        ctx.textAlign = 'center';
+        ctx.fillStyle = cardColor;
+        ctx.font = 'bold 23px ' + FONT_MONO;
+        ctx.fillText('●  ' + currentDate + (dow ? ' (' + dow + ')' : '') + '  ●', W / 2, 102);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 132px Impact, sans-serif';
-        ctx.fillText('WORKOUT', 80, 330);
-        ctx.fillStyle = acc;
-        ctx.fillText('COMPLETE.', 80, 460);
+        ctx.font = '900 56px ' + FONT_SANS;
+        ctx.fillText(fitText(ctx, title, W - 140), W / 2, 174);
 
-        ctx.fillStyle = '#14141a';
-        ctx.fillRect(80, 520, W - 160, 200);
-        ctx.strokeStyle = '#2a2a35';
+        // 중앙 글래스 히어로 캡슐
+        var glassX = 68;
+        var glassY = isFeed ? 214 : 238;
+        var glassW = W - 136; // 944px
+        var glassH = 292;
+
+        drawRoundRect(ctx, glassX, glassY, glassW, glassH, 34);
+        ctx.fillStyle = 'rgba(20, 20, 28, 0.74)';
+        ctx.fill();
+        strokeGlassCard(ctx, glassX, glassY, glassW, glassH, 34, 0.24);
+
+        drawCanvasRecoveryRing(ctx, glassX + 148, glassY + 146, 76, rec.readiness, rec.statusColor, rec.statusText, false);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.fillRect(glassX + 276, glassY + 46, 2, glassH - 92);
+
+        var metricAreaX = glassX + 300;
+        var metricColW = (glassW - 320) / 3;
+        var auraMetrics = [
+          { label: 'ROUNDS', val: stats.totalR + 'R', col: '#ffffff' },
+          { label: 'TIME', val: durText, col: cardColor },
+          { label: 'WORKLOAD', val: stats.totalAu + 'AU', col: '#ffffff' }
+        ];
+
+        for (var am = 0; am < 3; am++) {
+          var mcx = metricAreaX + metricColW * am + metricColW / 2;
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = 'bold 20px ' + FONT_MONO;
+          ctx.fillText(auraMetrics[am].label, mcx, glassY + 94);
+
+          ctx.fillStyle = auraMetrics[am].col;
+          ctx.font = '900 54px ' + FONT_SANS;
+          ctx.fillText(auraMetrics[am].val, mcx, glassY + 168);
+
+          if (am === 2) {
+            ctx.fillStyle = '#8e8e9a';
+            ctx.font = 'bold 19px ' + FONT_MONO;
+            ctx.fillText('AVG RPE ' + stats.avgRpe, mcx, glassY + 216);
+          }
+        }
+        ctx.textAlign = 'left';
+
+        // 하단 개별 블록 플로팅 카드 리스트 (유동 높이 배분)
+        var aListY = glassY + glassH + 30;
+        var aAvailH = H - aListY - 88 - (noteText ? 76 : 0);
+        var aMax = isFeed ? 4 : 7;
+        var aItems = day.items.slice(0, aMax);
+
+        if (aItems.length > 0) {
+          var aStep = Math.min(168, Math.max(114, Math.floor(aAvailH / aItems.length)));
+          var cardItemH = aStep - 16;
+
+          for (var ai = 0; ai < aItems.length; ai++) {
+            var ait = aItems[ai];
+            var ay = aListY + ai * aStep;
+            var aRpe = getRpeMeta(ait.rpe);
+            var midCardY = ay + cardItemH / 2;
+
+            drawRoundRect(ctx, glassX, ay, glassW, cardItemH, 24);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+            ctx.fill();
+            strokeGlassCard(ctx, glassX, ay, glassW, cardItemH, 24, 0.14);
+
+            ctx.beginPath();
+            ctx.arc(glassX + 36, midCardY, 8, 0, Math.PI * 2);
+            ctx.fillStyle = getCategoryColor(ait.cat, false);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 32px ' + FONT_SANS;
+            ctx.fillText(fitText(ctx, ait.name, glassW - 240), glassX + 64, midCardY - 6);
+
+            ctx.fillStyle = '#a1a1aa';
+            ctx.font = '600 22px ' + FONT_MONO;
+            ctx.fillText(fitText(ctx, ait.metric, glassW - 240), glassX + 64, midCardY + 28);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = aRpe.color;
+            ctx.font = '900 25px ' + FONT_MONO;
+            ctx.fillText('RPE ' + aRpe.val, glassX + glassW - 32, midCardY - 4);
+
+            ctx.fillStyle = '#71717a';
+            ctx.font = 'bold 20px ' + FONT_MONO;
+            ctx.fillText(calcItemSessionLoad(ait) + ' AU', glassX + glassW - 32, midCardY + 28);
+            ctx.textAlign = 'left';
+          }
+        }
+
+        if (noteText) {
+          var aNoteY = H - 144;
+          drawRoundRect(ctx, glassX, aNoteY, glassW, 52, 16);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#e4e4e7';
+          ctx.font = '600 22px ' + FONT_SANS;
+          ctx.fillText('“ ' + fitText(ctx, noteText, glassW - 80) + ' ”', W / 2, aNoteY + 34);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.font = 'bold 20px ' + FONT_MONO;
+        ctx.fillText('FIGHT LOG // CAMP TELEMETRY', W / 2, H - 38);
+        ctx.textAlign = 'left';
+
+      // =======================================================
+      // [스타일 4] FIGHT PASS / TICKET (절취선 & 바코드 공식 매치 티켓)
+      // =======================================================
+      } else if (cardMode === 'ticket') {
+        ctx.fillStyle = '#060608';
+        ctx.fillRect(0, 0, W, H);
+
+        var tPad = 64;
+        var tW = W - tPad * 2; // 952px
+        var tY = 64;
+        var tH = H - 128;
+
+        drawRoundRect(ctx, tPad, tY, tW, tH, 32);
+        ctx.fillStyle = '#121218';
+        ctx.fill();
+        strokeGlassCard(ctx, tPad, tY, tW, tH, 32, 0.2);
+
+        // 상단 컬러 헤더 밴드
+        ctx.save();
+        drawRoundRect(ctx, tPad, tY, tW, 74, 32);
+        ctx.clip();
+        ctx.fillStyle = cardColor;
+        ctx.fillRect(tPad, tY, tW, 74);
+        ctx.restore();
+        ctx.fillStyle = cardColor;
+        ctx.fillRect(tPad, tY + 42, tW, 32);
+
+        var headerTextCol = isBrightAccent(cardColor) ? '#09090b' : '#ffffff';
+        ctx.fillStyle = headerTextCol;
+        ctx.font = '900 22px ' + FONT_MONO;
+        ctx.fillText('OFFICIAL TRAINING PASS  //  FIGHT LOG', tPad + 36, tY + 46);
+        ctx.textAlign = 'right';
+        ctx.fillText(currentDate, W - tPad - 36, tY + 46);
+        ctx.textAlign = 'left';
+
+        // 상단 스텁: 세션 타이틀 + 회복도 링 + 3대 KPI
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 44px ' + FONT_SANS;
+        ctx.fillText(fitText(ctx, title, tW - 210), tPad + 36, tY + 142);
+
+        drawCanvasRecoveryRing(ctx, W - tPad - 94, tY + 168, 56, rec.readiness, rec.statusColor, 'READY', false);
+
+        var tKpiY = tY + 215;
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 19px ' + FONT_MONO;
+        ctx.fillText('ROUNDS', tPad + 36, tKpiY);
+        ctx.fillText('DURATION', tPad + 250, tKpiY);
+        ctx.fillText('WORKLOAD', tPad + 490, tKpiY);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 54px ' + FONT_SANS;
+        ctx.fillText(stats.totalR + ' R', tPad + 36, tKpiY + 58);
+        ctx.fillStyle = cardColor;
+        ctx.fillText(durText, tPad + 250, tKpiY + 58);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(stats.totalAu + ' AU', tPad + 490, tKpiY + 58);
+
+        // 티켓 절취선 + 좌우 반원 펀칭 홀
+        var perfY = tY + 324;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([12, 10]);
+        ctx.moveTo(tPad + 28, perfY);
+        ctx.lineTo(W - tPad - 28, perfY);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
         ctx.lineWidth = 3;
-        ctx.strokeRect(80, 520, W - 160, 200);
+        ctx.stroke();
+        ctx.restore();
 
-        ctx.fillStyle = '#9898a6';
-        ctx.font = 'bold 24px monospace';
-        ctx.fillText('ROUNDS', 120, 580);
-        ctx.fillText('TIME', 430, 580);
-        ctx.fillText('WEIGHT', 730, 580);
+        ctx.fillStyle = '#060608';
+        ctx.beginPath();
+        ctx.arc(tPad, perfY, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(W - tPad, perfY, 24, 0, Math.PI * 2);
+        ctx.fill();
 
-        ctx.fillStyle = acc;
-        ctx.font = '900 68px Impact, sans-serif';
-        ctx.fillText(totalR + ' R', 120, 665);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(durText, 430, 665);
-        ctx.fillText(wText, 730, 665);
+        // 하단 스텁: 종목 리스트 (유동 간격)
+        var stubY = perfY + 52;
+        ctx.fillStyle = '#8e8e9a';
+        ctx.font = 'bold 19px ' + FONT_MONO;
+        ctx.fillText('SESSION LOG BREAKDOWN  ·  AVG RPE ' + stats.avgRpe, tPad + 36, stubY);
 
-        var py = 820;
-        for (var p = 0; p < Math.min(8, day.items.length); p++) {
-          var pit = day.items[p];
-          ctx.fillStyle = acc;
-          ctx.font = 'bold 30px monospace';
-          ctx.fillText('0' + (p + 1), 80, py);
+        var tAvailH = tY + tH - 120 - (stubY + 30) - (noteText ? 70 : 0);
+        var tMax = isFeed ? 4 : 8;
+        var tItems = day.items.slice(0, tMax);
+
+        if (tItems.length > 0) {
+          var tStep = Math.min(162, Math.max(106, Math.floor(tAvailH / tItems.length)));
+          for (var ti = 0; ti < tItems.length; ti++) {
+            var tit = tItems[ti];
+            var ty = stubY + 46 + ti * tStep;
+            var tRpe = getRpeMeta(tit.rpe);
+
+            ctx.fillStyle = cardColor;
+            ctx.font = '900 24px ' + FONT_MONO;
+            ctx.fillText('0' + (ti + 1), tPad + 36, ty);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 32px ' + FONT_SANS;
+            ctx.fillText(fitText(ctx, tit.name, tW - 260), tPad + 94, ty);
+
+            ctx.fillStyle = '#8e8e9a';
+            ctx.font = '600 23px ' + FONT_MONO;
+            ctx.fillText(fitText(ctx, tit.metric, tW - 260), tPad + 94, ty + 35);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = tRpe.color;
+            ctx.font = '900 23px ' + FONT_MONO;
+            ctx.fillText('RPE ' + tRpe.val, W - tPad - 36, ty);
+            ctx.fillStyle = '#71717a';
+            ctx.font = 'bold 19px ' + FONT_MONO;
+            ctx.fillText(calcItemSessionLoad(tit) + ' AU', W - tPad - 36, ty + 34);
+            ctx.textAlign = 'left';
+          }
+        }
+
+        if (noteText) {
+          var tNoteY = tY + tH - 156;
+          drawRoundRect(ctx, tPad + 36, tNoteY, tW - 72, 46, 10);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+          ctx.fill();
+          ctx.fillStyle = '#d4d4dc';
+          ctx.font = '600 21px ' + FONT_SANS;
+          ctx.fillText('MEMO // ' + fitText(ctx, noteText, tW - 160), tPad + 54, tNoteY + 30);
+        }
+
+        // 티켓 최하단 바코드 장식
+        var bcY = tY + tH - 84;
+        var bcWidths = [4, 2, 6, 3, 2, 5, 4, 2, 3, 6, 2, 4, 3, 5, 2, 4, 6, 2, 3, 4, 2, 5, 3];
+        var bcX = W - tPad - 36;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        for (var b = bcWidths.length - 1; b >= 0; b--) {
+          bcX -= bcWidths[b];
+          ctx.fillRect(bcX, bcY, bcWidths[b], 42);
+          bcX -= 4;
+        }
+        ctx.fillStyle = '#71717a';
+        ctx.font = 'bold 18px ' + FONT_MONO;
+        ctx.fillText('VERIFIED ATHLETE RECORD', tPad + 36, bcY + 28);
+
+      // =======================================================
+      // [스타일 5] PHOTO OVERLAY (배경 사진 위 반투명 Glass HUD 합성)
+      // =======================================================
+      } else {
+        if (loadedPhoto) {
+          drawPhotoFramed(ctx, loadedPhoto, W, H);
+          drawDirectionalVignette(ctx, W, H, stickerPos, vignetteStrength);
+        } else {
+          var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+          bgGrad.addColorStop(0, '#16161e');
+          bgGrad.addColorStop(1, '#09090c');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        var maxItems = isFeed ? 4 : 6;
+        var visibleItems = day.items.slice(0, maxItems);
+        var rowHeight = 64;
+        var listAreaH = visibleItems.length > 0 ? visibleItems.length * rowHeight + 24 : 76;
+        var cardW = W - 112;
+        var cardX = 56;
+        var cardH = 345 + listAreaH;
+
+        var cardY = H - cardH - 68;
+        if (stickerPos === 'top') cardY = 84;
+        if (stickerPos === 'mid') cardY = Math.round((H - cardH) / 2);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 36;
+        ctx.shadowOffsetY = 14;
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 34);
+        ctx.fillStyle = 'rgba(13, 13, 18, 0.8)';
+        ctx.fill();
+        ctx.restore();
+
+        strokeGlassCard(ctx, cardX, cardY, cardW, cardH, 34, 0.22);
+
+        var padX = cardX + 44;
+        var rightX = cardX + cardW - 44;
+
+        ctx.fillStyle = cardColor;
+        ctx.font = 'bold 26px ' + FONT_MONO;
+        ctx.fillText('● ' + fitText(ctx, title, cardW - 220), padX, cardY + 64);
+
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = 'bold 24px ' + FONT_MONO;
+        ctx.fillText(currentDate + '  ·  AVG RPE ' + stats.avgRpe, padX, cardY + 104);
+
+        drawCanvasRecoveryRing(ctx, rightX - 46, cardY + 76, 44, rec.readiness, rec.statusColor, 'REC', false);
+
+        var kpiY = cardY + 146;
+        var kpiH = 128;
+        drawRoundRect(ctx, padX, kpiY, cardW - 88, kpiH, 20);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fill();
+
+        var colW = (cardW - 88) / 3;
+        var kpiItems = [
+          { label: 'ROUNDS', val: stats.totalR + ' R', color: '#ffffff' },
+          { label: 'DURATION', val: durText, color: cardColor },
+          { label: 'WORKLOAD', val: stats.totalAu + ' AU', color: '#ffffff' }
+        ];
+
+        ctx.textAlign = 'center';
+        for (var c = 0; c < 3; c++) {
+          var colCenterX = padX + colW * c + colW / 2;
+          ctx.fillStyle = '#8e8e9a';
+          ctx.font = 'bold 20px ' + FONT_MONO;
+          ctx.fillText(kpiItems[c].label, colCenterX, kpiY + 44);
+
+          ctx.fillStyle = kpiItems[c].color;
+          ctx.font = '900 44px ' + FONT_SANS;
+          ctx.fillText(kpiItems[c].val, colCenterX, kpiY + 98);
+        }
+        ctx.textAlign = 'left';
+
+        var listStartY = kpiY + kpiH + 46;
+        for (var k = 0; k < visibleItems.length; k++) {
+          var it = visibleItems[k];
+          var rowY = listStartY + k * rowHeight;
+          var rpeMeta = getRpeMeta(it.rpe);
+
+          ctx.beginPath();
+          ctx.arc(padX + 8, rowY - 10, 7, 0, Math.PI * 2);
+          ctx.fillStyle = getCategoryColor(it.cat, false);
+          ctx.fill();
 
           ctx.fillStyle = '#f4f4f6';
-          ctx.font = 'bold 40px sans-serif';
-          ctx.fillText(pit.name.slice(0, 14), 155, py);
+          ctx.font = 'bold 30px ' + FONT_SANS;
+          ctx.fillText(fitText(ctx, it.name, 360), padX + 28, rowY);
+
+          var badgeW = 104;
+          var badgeX = rightX - badgeW;
+          drawRoundRect(ctx, badgeX, rowY - 27, badgeW, 34, 10);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.fill();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = rpeMeta.color;
+          ctx.font = 'bold 21px ' + FONT_MONO;
+          ctx.fillText('RPE ' + rpeMeta.val, badgeX + badgeW / 2, rowY - 3);
 
           ctx.textAlign = 'right';
           ctx.fillStyle = '#a1a1aa';
-          ctx.font = 'bold 32px monospace';
-          ctx.fillText(pit.metric, W - 80, py);
+          ctx.font = 'bold 24px ' + FONT_MONO;
+          ctx.fillText(fitText(ctx, it.metric, 340), badgeX - 18, rowY - 2);
           ctx.textAlign = 'left';
-
-          ctx.fillStyle = '#1e1e26';
-          ctx.fillRect(80, py + 26, W - 160, 2);
-          py += 86;
-        }
-      } else {
-        var wAcc = cardColor === '#111111' ? '#ccff00' : cardColor;
-        ctx.fillStyle = '#0e0e12';
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.strokeStyle = wAcc;
-        ctx.lineWidth = 6;
-        ctx.strokeRect(70, 90, W - 140, H - 180);
-
-        ctx.fillStyle = wAcc;
-        ctx.fillRect(70, 90, W - 140, 110);
-
-        ctx.fillStyle = '#09090b';
-        ctx.font = '900 44px Impact, sans-serif';
-        ctx.fillText('OFFICIAL WEIGH-IN & LOG', 110, 162);
-
-        ctx.fillStyle = '#9898a6';
-        ctx.font = 'bold 28px monospace';
-        ctx.fillText('DATE: ' + currentDate + (day.duration ? '  |  TIME: ' + day.duration + ' MIN' : ''), 110, 280);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 150px Impact, sans-serif';
-        ctx.fillText(wText, 110, 440);
-
-        ctx.fillStyle = wAcc;
-        ctx.font = 'bold 34px monospace';
-        ctx.fillText('TARGET: ' + (state.targetWeight || '--') + ' KG  |  ' + totalR + ' ROUNDS', 110, 510);
-
-        ctx.fillStyle = '#262630';
-        ctx.fillRect(110, 560, W - 220, 4);
-
-        var wy = 640;
-        for (var w = 0; w < Math.min(8, day.items.length); w++) {
-          var wit = day.items[w];
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 38px sans-serif';
-          ctx.fillText('• ' + wit.name.slice(0, 14), 110, wy);
-
-          ctx.textAlign = 'right';
-          ctx.fillStyle = wAcc;
-          ctx.font = 'bold 32px monospace';
-          ctx.fillText(wit.metric, W - 110, wy);
-          ctx.textAlign = 'left';
-          wy += 82;
         }
       }
 
@@ -2880,12 +4253,12 @@
       renderCard();
       var canvas = document.getElementById('hiddenCanvas');
       var link = document.createElement('a');
-      link.download = 'fight-log-' + currentDate + '.png';
+      link.download = 'fight-log-' + cardMode + '-' + cardRatio.replace(':', 'x') + '-' + currentDate + '.png';
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      toast('완성 이미지 저장 요청됨');
+      toast('고화질 이미지 저장 요청됨');
     }
 
     function shareCard() {
@@ -2903,12 +4276,21 @@
       }, 'image/png');
     }
 
-    // Boot Sequence
-    updateAuthHeaderUI();
-    renderAll();
+    // =========================================================
+    // [9] 앱 초기 실행 부트 시퀀스
+    // =========================================================
     var handledOAuth = handleOAuthRedirectCallback();
-    if (!handledOAuth && authSession && authSession.access_token && isBackendConfigured()) {
-      pullAccountData(true, !hasLocalSavedData, false);
+
+    if (handledOAuth) {
+      showLoginGate();
+      document.getElementById('googleLoginBtnText').textContent = 'Google 계정 동기화 중...';
+    } else if (authSession && authSession.access_token && authSession.user) {
+      enterMainApp();
+      if (isBackendConfigured()) {
+        pullAccountData(true, !hasLocalSavedData, false);
+      }
+    } else {
+      showLoginGate();
     }
   </script>
 </body>
